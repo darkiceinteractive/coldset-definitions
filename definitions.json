@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-11-25T23:40:00Z",
+ "generated": "2026-11-28T22:09:50Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -1542,7 +1542,7 @@
     {
      "kind": "duration",
      "name": "CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS",
-     "summary": "Deadline in milliseconds before a dialog forwarded to a remote client, or a held cross-session message approval, is cancelled. Zero or negative disables it. Overrides dialogExpiry."
+     "summary": "Millisecond deadline for dialogs covered by dialogExpiry, overriding it. A value of 0 or less turns the deadline off; project and local settings ignore it."
     },
     {
      "kind": "bool",
