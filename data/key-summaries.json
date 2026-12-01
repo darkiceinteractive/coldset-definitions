@@ -69,7 +69,7 @@
   "summary": "Controls access to skills supplied by MCP servers that are not connectors, applying across the whole organisation."
  },
  "disableRemotePreviewScripts": {
-  "summary": "Stops scripts running in the Browser pane HTML previews during SSH and WSL sessions in the desktop app."
+  "summary": "Disables scripts in HTML pages opened through SSH or WSL in the desktop app."
  },
  "enableWorkflows": {
   "summary": "Enables or disables dynamic workflows, overriding your plan's default."

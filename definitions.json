@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-11-29T22:10:44Z",
+ "generated": "2026-12-01T05:50:46Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -360,7 +360,7 @@
     {
      "kind": "path",
      "name": "CLAUDE_CLIENT_PRESENCE_FILE",
-     "summary": "Path to a file an external tool creates on unlock and deletes on lock. While it exists, Remote Control mobile push notifications are skipped. Needs v2.1.181+."
+     "summary": "File that a screen-lock listener creates on unlock and deletes on lock; outside server mode it pauses mobile push alerts for prompts while it exists."
     },
     {
      "kind": "bool",
@@ -714,7 +714,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_NOTIFICATION_PRESENCE_CHECK",
-     "summary": "Set to 1 so PushNotification sends desktop notifications even while you are typing or focused. The server may still suppress mobile push. Needs v2.1.193+."
+     "summary": "Set to 1 so the PushNotification tool still shows a desktop notification while you type in the terminal; the server may still hold back mobile push."
     },
     {
      "kind": "bool",
@@ -935,7 +935,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_FORCE_STRIKETHROUGH",
-     "summary": "Set to 1 to force strikethrough rendering of ~~text~~ when your terminal supports it but isn't detected, such as over SSH. Needs v2.1.186+."
+     "summary": "Set to 1 to render ~~text~~ as strikethrough on terminals that support it but are not detected, such as SSH without TERM_PROGRAM."
     },
     {
      "kind": "bool",
@@ -945,7 +945,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_FORCE_TERMINAL_IMAGES",
-     "summary": "Set to 1 to draw mod Image elements as pictures on terminals with kitty graphics Unicode placeholders that still show dimmed alt text."
+     "summary": "Set to 1 to render mod Image elements as pictures in terminals that use kitty graphics with Unicode placeholders and otherwise show dimmed alt text."
     },
     {
      "kind": "bool",
@@ -1175,9 +1175,9 @@
      "summary": "How often, in milliseconds, dynamic OpenTelemetry headers are refreshed. Default 1740000 (29 minutes)."
     },
     {
-     "kind": "duration",
+     "kind": "number",
      "name": "CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS",
-     "summary": "Milliseconds the OpenTelemetry exporter gets to finish at shutdown. Default 2000. Raise it if metrics go missing at exit."
+     "summary": "How long in milliseconds the OpenTelemetry exporter gets to finish during shutdown (default: 2000)."
     },
     {
      "kind": "duration",
@@ -1212,7 +1212,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_PLUGIN_DIR_WATCH",
-     "summary": "Controls reloading of mods when their files change. Set to 1 to reload mods from --plugin-dir like skills-directory mods, or 0 to turn reloading off."
+     "summary": "Controls mod reloading on code changes: skills mods reload in multi-prompt sessions, --plugin-dir mods only in interactive terminals. Set 1 to match skills, 0 to disable; needs v2.1.287 or later."
     },
     {
      "kind": "duration",
@@ -2111,17 +2111,17 @@
     {
      "kind": "string",
      "name": "VERTEX_REGION_CLAUDE_5_OPUS",
-     "summary": "Region override for Claude Opus 5 on Google Cloud's Agent Platform."
+     "summary": "Chooses a different region for Claude Opus 5 on Google Cloud's Agent Platform."
     },
     {
      "kind": "string",
      "name": "VERTEX_REGION_CLAUDE_5_SONNET",
-     "summary": "Region override for Claude Sonnet 5 on Google Cloud's Agent Platform."
+     "summary": "Chooses a different region for Claude Sonnet 5 on Google Cloud's Agent Platform."
     },
     {
      "kind": "string",
      "name": "VERTEX_REGION_CLAUDE_FABLE_5",
-     "summary": "Region override for Claude Fable 5 on Google Cloud's Agent Platform."
+     "summary": "Chooses a different region for Claude Fable 5 on Google Cloud's Agent Platform."
     },
     {
      "kind": "string",
@@ -2517,7 +2517,7 @@
      },
      "disableRemotePreviewScripts": {
       "scope": "Managed",
-      "summary": "Stops scripts running in the Browser pane HTML previews during SSH and WSL sessions in the desktop app.",
+      "summary": "Disables scripts in HTML pages opened through SSH or WSL in the desktop app.",
       "topic": "Remote, desktop, and notifications"
      },
      "disableSideloadFlags": {
