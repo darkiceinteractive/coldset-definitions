@@ -17,6 +17,12 @@
  "attribution.sessionUrl": {
   "summary": "Leave out the claude.ai session link in cloud plus Remote Control commits."
  },
+ "attributionProject": {
+  "summary": "Sets which claude.ai Project receives reports about your usage."
+ },
+ "attributionProjectPolicy": {
+  "summary": "Sets the default Project for your organisation's usage reports."
+ },
  "autoCompactWindow": {
   "summary": "Sets the context fullness threshold before Claude Code compacts."
  },

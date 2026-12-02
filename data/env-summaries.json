@@ -249,7 +249,7 @@
  },
  "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": {
   "kind": "number",
-  "summary": "Chooses how full (1-100 percent) the auto-compact window gets before compaction starts, for the main conversation and subagents. Lower is earlier; it cannot delay compaction."
+  "summary": "Sets the 1-100 percentage of the auto-compact window for compaction. Lower values compact sooner, higher values stop at the default threshold. Applies to main chats and subagents."
  },
  "CLAUDE_AUTO_BACKGROUND_TASKS": {
   "kind": "bool",
@@ -277,7 +277,7 @@
  },
  "CLAUDE_CLIENT_PRESENCE_FILE": {
   "kind": "path",
-  "summary": "File that a screen-lock listener creates on unlock and deletes on lock; outside server mode it pauses mobile push alerts for prompts while it exists."
+  "summary": "Path to a file a screen-lock listener creates on unlock and deletes on lock. While present, mobile push for permission prompts and questions is skipped, except in server mode."
  },
  "CLAUDE_CODE_ACCESSIBILITY": {
   "kind": "bool",
@@ -557,7 +557,7 @@
  },
  "CLAUDE_CODE_DISABLE_NOTIFICATION_PRESENCE_CHECK": {
   "kind": "bool",
-  "summary": "Set to 1 so the PushNotification tool still shows a desktop notification while you type in the terminal; the server may still hold back mobile push."
+  "summary": "Set to 1 to keep desktop notifications from the PushNotification tool while you type in or focus the terminal. Server-side mobile push may still be suppressed when you are active."
  },
  "CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL": {
   "kind": "bool",
@@ -583,6 +583,10 @@
   "kind": "bool",
   "summary": "Set to 1 to stop Claude Code switching models on its own if the safety classifier flags a request. The switchModelsOnFlag setting does likewise."
  },
+ "CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE": {
+  "kind": "bool",
+  "summary": "Set to 1 to disable both retries after an unrecognised 400 or 422, except on a direct Claude API connection. The second retry normally drops thinking blocks from earlier turns."
+ },
  "CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION": {
   "kind": "bool",
   "summary": "Set to 1 to ask for uncompressed responses if a proxy leaves compressed output incomplete. Skip on self hosted runners and Remote Control; ignored in project/local settings; needs v2.1.331+."
@@ -600,8 +604,8 @@
   "summary": "Set to 1 to stop sending output_config.format and its beta header, for gateways whose upstream rejects them. Other pre-release features stay on. Needs v2.1.288+."
  },
  "CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT": {
-  "kind": "bool",
-  "summary": "Set to 1 to turn off the critical-path check for a recursive rm whose target is only command substitution output. Set in the launching environment. Needs v2.1.281+."
+  "kind": "list",
+  "summary": "Set `1` skips the critical-path guard on a recursive `rm` aimed wholly at a command substitution. Other checks keep running; a settings `env` copy is ignored. Needs v2.1.281 or later."
  },
  "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": {
   "kind": "bool",
@@ -705,7 +709,7 @@
  },
  "CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS": {
   "kind": "bool",
-  "summary": "Set to 1 to run dangerous rm commands with no prompt in bypassPermissions mode. Set it in the launching environment, as settings env blocks ignore it. Needs v2.1.311+."
+  "summary": "Set to 1 to let destructive rm commands run unprompted in bypassPermissions mode, removing a safety prompt. Put it in the launch environment because settings env copies are ignored."
  },
  "CLAUDE_CODE_EXIT_AFTER_STOP_DELAY": {
   "kind": "duration",
@@ -1049,7 +1053,7 @@
  },
  "CLAUDE_CODE_SAFE_MODE": {
   "kind": "bool",
-  "summary": "Set to 1 to start with CLAUDE.md, skills, plugins, hooks, MCP servers and other customisations not loaded, for troubleshooting. Same as --safe-mode. Managed policy still applies."
+  "summary": "Set to 1 to start in safe mode for troubleshooting a broken configuration. When using --bg, pass --safe-mode instead. Some managed configuration remains active."
  },
  "CLAUDE_CODE_SCRIPT_CAPS": {
   "kind": "string",
@@ -1172,8 +1176,8 @@
   "summary": "Set to 1 in -p mode to wait for plugin installation before the first query, so plugins are ready on turn one."
  },
  "CLAUDE_CODE_SYNC_PLUGIN_INSTALL_TIMEOUT_MS": {
-  "kind": "duration",
-  "summary": "Milliseconds to wait on synchronous plugin installs. Once it runs out, Claude Code logs an error and continues without plugins. With no default, it waits indefinitely."
+  "kind": "list",
+  "summary": "Timeout in milliseconds for the synchronous install stage that includes adding marketplaces. If exceeded, Claude Code loads plugins from marketplaces added so far; if unset, it waits."
  },
  "CLAUDE_CODE_SYNC_SKILLS": {
   "kind": "bool",
@@ -1341,7 +1345,7 @@
  },
  "DISABLE_AUTO_COMPACT": {
   "kind": "bool",
-  "summary": "Set to 1 to stop automatic and idle compaction near the context limit. Manual /compact still works. Overrides the autoCompactEnabled setting."
+  "summary": "Set to 1 to stop automatic and idle compaction while keeping manual /compact. Overrides autoCompactEnabled and suits users who want to choose when compaction happens."
  },
  "DISABLE_COMPACT": {
   "kind": "bool",
@@ -1353,7 +1357,7 @@
  },
  "DISABLE_DOCTOR_COMMAND": {
   "kind": "bool",
-  "summary": "Set to 1 to hide the /doctor setup checkup skill and its /checkup alias, for managed deployments. The `claude doctor` terminal command is unaffected."
+  "summary": "Set to 1 to hide the /doctor setup checkup skill and its /checkup alias, mostly for managed deployments. The claude doctor terminal command still works."
  },
  "DISABLE_ERROR_REPORTING": {
   "kind": "bool",

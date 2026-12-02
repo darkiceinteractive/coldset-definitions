@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-01T05:50:46Z",
+ "generated": "2026-12-02T13:08:57Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -325,7 +325,7 @@
     {
      "kind": "number",
      "name": "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE",
-     "summary": "Chooses how full (1-100 percent) the auto-compact window gets before compaction starts, for the main conversation and subagents. Lower is earlier; it cannot delay compaction."
+     "summary": "Sets the 1-100 percentage of the auto-compact window for compaction. Lower values compact sooner, higher values stop at the default threshold. Applies to main chats and subagents."
     },
     {
      "kind": "bool",
@@ -360,7 +360,7 @@
     {
      "kind": "path",
      "name": "CLAUDE_CLIENT_PRESENCE_FILE",
-     "summary": "File that a screen-lock listener creates on unlock and deletes on lock; outside server mode it pauses mobile push alerts for prompts while it exists."
+     "summary": "Path to a file a screen-lock listener creates on unlock and deletes on lock. While present, mobile push for permission prompts and questions is skipped, except in server mode."
     },
     {
      "kind": "bool",
@@ -411,6 +411,11 @@
      "kind": "bool",
      "name": "CLAUDE_CODE_ATTRIBUTION_HEADER",
      "summary": "Set to 0 to leave the attribution block (client version and prompt fingerprint) off the system prompt. Direct Anthropic API caching is unaffected."
+    },
+    {
+     "kind": "string",
+     "name": "CLAUDE_CODE_ATTRIBUTION_PROJECT",
+     "summary": null
     },
     {
      "kind": "list",
@@ -714,7 +719,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_NOTIFICATION_PRESENCE_CHECK",
-     "summary": "Set to 1 so the PushNotification tool still shows a desktop notification while you type in the terminal; the server may still hold back mobile push."
+     "summary": "Set to 1 to keep desktop notifications from the PushNotification tool while you type in or focus the terminal. Server-side mobile push may still be suppressed when you are active."
     },
     {
      "kind": "bool",
@@ -748,6 +753,11 @@
     },
     {
      "kind": "bool",
+     "name": "CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE",
+     "summary": "Set to 1 to disable both retries after an unrecognised 400 or 422, except on a direct Claude API connection. The second retry normally drops thinking blocks from earlier turns."
+    },
+    {
+     "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION",
      "summary": "Set to 1 to ask for uncompressed responses if a proxy leaves compressed output incomplete. Skip on self hosted runners and Remote Control; ignored in project/local settings; needs v2.1.331+."
     },
@@ -767,9 +777,9 @@
      "summary": "Set to 1 to stop sending output_config.format and its beta header, for gateways whose upstream rejects them. Other pre-release features stay on. Needs v2.1.288+."
     },
     {
-     "kind": "bool",
+     "kind": "list",
      "name": "CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT",
-     "summary": "Set to 1 to turn off the critical-path check for a recursive rm whose target is only command substitution output. Set in the launching environment. Needs v2.1.281+."
+     "summary": "Set `1` skips the critical-path guard on a recursive `rm` aimed wholly at a command substitution. Other checks keep running; a settings `env` copy is ignored. Needs v2.1.281 or later."
     },
     {
      "kind": "bool",
@@ -900,7 +910,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS",
-     "summary": "Set to 1 to run dangerous rm commands with no prompt in bypassPermissions mode. Set it in the launching environment, as settings env blocks ignore it. Needs v2.1.311+."
+     "summary": "Set to 1 to let destructive rm commands run unprompted in bypassPermissions mode, removing a safety prompt. Put it in the launch environment because settings env copies are ignored."
     },
     {
      "kind": "duration",
@@ -1332,7 +1342,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_SAFE_MODE",
-     "summary": "Set to 1 to start with CLAUDE.md, skills, plugins, hooks, MCP servers and other customisations not loaded, for troubleshooting. Same as --safe-mode. Managed policy still applies."
+     "summary": "Set to 1 to start in safe mode for troubleshooting a broken configuration. When using --bg, pass --safe-mode instead. Some managed configuration remains active."
     },
     {
      "kind": "string",
@@ -1485,9 +1495,9 @@
      "summary": "Set to 1 in -p mode to wait for plugin installation before the first query, so plugins are ready on turn one."
     },
     {
-     "kind": "duration",
+     "kind": "list",
      "name": "CLAUDE_CODE_SYNC_PLUGIN_INSTALL_TIMEOUT_MS",
-     "summary": "Milliseconds to wait on synchronous plugin installs. Once it runs out, Claude Code logs an error and continues without plugins. With no default, it waits indefinitely."
+     "summary": "Timeout in milliseconds for the synchronous install stage that includes adding marketplaces. If exceeded, Claude Code loads plugins from marketplaces added so far; if unset, it waits."
     },
     {
      "kind": "bool",
@@ -1698,7 +1708,7 @@
     {
      "kind": "bool",
      "name": "DISABLE_AUTO_COMPACT",
-     "summary": "Set to 1 to stop automatic and idle compaction near the context limit. Manual /compact still works. Overrides the autoCompactEnabled setting."
+     "summary": "Set to 1 to stop automatic and idle compaction while keeping manual /compact. Overrides autoCompactEnabled and suits users who want to choose when compaction happens."
     },
     {
      "kind": "bool",
@@ -1713,7 +1723,7 @@
     {
      "kind": "bool",
      "name": "DISABLE_DOCTOR_COMMAND",
-     "summary": "Set to 1 to hide the /doctor setup checkup skill and its /checkup alias, for managed deployments. The `claude doctor` terminal command is unaffected."
+     "summary": "Set to 1 to hide the /doctor setup checkup skill and its /checkup alias, mostly for managed deployments. The claude doctor terminal command still works."
     },
     {
      "kind": "bool",
@@ -2297,6 +2307,16 @@
       "scope": "Any file",
       "summary": "Leave out the claude.ai session link in cloud plus Remote Control commits.",
       "topic": "Git and attribution"
+     },
+     "attributionProject": {
+      "scope": "Any file",
+      "summary": "Sets which claude.ai Project receives reports about your usage.",
+      "topic": "Privacy and telemetry"
+     },
+     "attributionProjectPolicy": {
+      "scope": "Managed",
+      "summary": "Sets the default Project for your organisation's usage reports.",
+      "topic": "Privacy and telemetry"
      },
      "autoCompactEnabled": {
       "scope": "Any file",
@@ -8794,6 +8814,8 @@
      },
      {
       "keys": [
+       "attributionProject",
+       "attributionProjectPolicy",
        "cleanupPeriodDays",
        "desktopSessionCleanupPeriodDays",
        "feedbackDrafts",
