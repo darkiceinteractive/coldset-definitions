@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-02T13:08:57Z",
+ "generated": "2026-12-03T17:21:21Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -415,7 +415,7 @@
     {
      "kind": "string",
      "name": "CLAUDE_CODE_ATTRIBUTION_PROJECT",
-     "summary": null
+     "summary": "Reports usage under the named claude.ai Project via UUID or ID from the launch environment, overriding attributionProject and the organisation default under the same conditions. Needs v2.1.305 or later."
     },
     {
      "kind": "list",
@@ -1045,7 +1045,7 @@
     {
      "kind": "number",
      "name": "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS",
-     "summary": "Most subagents running at once in a session before the Agent tool refuses more. Default 20. Positive whole numbers only. It adjusts the cap but can't remove it. Needs v2.1.217+."
+     "summary": "Caps how many subagents can run at once in a session before the Agent tool declines to start another. Default is at least 20; values that aren't positive whole digits are ignored."
     },
     {
      "kind": "number",
@@ -1322,7 +1322,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_RESUME_SHOWS_CUT_OFF_CALLS",
-     "summary": "Set to 1 to keep interrupted tool calls, marked as cut off, when a turn is auto-continued. Otherwise they're dropped. Some calls, such as subagents, are always dropped."
+     "summary": "Set to 1 to keep interrupted tool calls, flagged as cut off, when CLAUDE_CODE_RESUME_INTERRUPTED_TURN resumes a turn. When unset they are dropped, though some calls always are."
     },
     {
      "kind": "list",
@@ -1417,7 +1417,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK",
-     "summary": "Set to 1 to skip the client-side fast mode availability check, for proxies that intercept it. The API still rejects fast mode if your organisation has it disabled."
+     "summary": "Set to 1 to skip the fast mode check on the client, for proxies that catch the check request rather than reject it."
     },
     {
      "kind": "bool",
@@ -1490,9 +1490,9 @@
      "summary": "Set to 1 to remove credentials from the environment of subprocesses that Claude Code launches, including hooks, stdio MCP servers and Bash commands. GitHub tokens and proxy settings remain."
     },
     {
-     "kind": "bool",
+     "kind": "list",
      "name": "CLAUDE_CODE_SYNC_PLUGIN_INSTALL",
-     "summary": "Set to 1 in -p mode to wait for plugin installation before the first query, so plugins are ready on turn one."
+     "summary": "Use 1 with -p in non-interactive mode so plugin setup finishes before the initial query; otherwise installation continues in the background and may miss the first turn."
     },
     {
      "kind": "list",
@@ -1552,7 +1552,7 @@
     {
      "kind": "duration",
      "name": "CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS",
-     "summary": "Millisecond deadline for dialogs covered by dialogExpiry, overriding it. A value of 0 or less turns the deadline off; project and local settings ignore it."
+     "summary": "Deadline in milliseconds for dialogs covered by dialogExpiry, overriding that setting; a zero or negative figure turns it off. Not used in project or local settings."
     },
     {
      "kind": "bool",
@@ -1608,6 +1608,11 @@
      "kind": "duration",
      "name": "CLAUDE_CODE_WEBFETCH_DEADLINE_MS",
      "summary": "Upper limit in milliseconds for a WebFetch download, redirects included. Default 300000 (five minutes). Zero removes the limit. Plain digits only."
+    },
+    {
+     "kind": "duration",
+     "name": "CLAUDE_CODE_WEBFETCH_SILENCE_MS",
+     "summary": "Caps milliseconds WebFetch waits without data before failing (for example No data for 30s); 0 turns it off, though above 60000 a 60 second no-data timeout may apply. Needs v2.1.333+."
     },
     {
      "kind": "number",
@@ -1824,7 +1829,7 @@
     {
      "kind": "bool",
      "name": "ENABLE_CLAUDEAI_MCP_SERVERS",
-     "summary": "Set to false to stop fetching claude.ai MCP servers, which are on by default for signed-in users. For per-project control use disableClaudeAiConnectors."
+     "summary": "Set to false to stop Claude Code fetching claude.ai MCP servers. On by default for signed-in users; in settings files use the disableClaudeAiConnectors key instead."
     },
     {
      "kind": "bool",
@@ -2548,6 +2553,11 @@
       "scope": "Any file",
       "topic": "Plugins and skills"
      },
+     "disableWindowsBashCommandSplit": {
+      "scope": "Managed",
+      "summary": "Stops Claude Code on Windows from breaking a lengthy Bash command into several arguments.",
+      "topic": "Enterprise and managed settings"
+     },
      "disableWorkflows": {
       "scope": "Any file",
       "topic": "Hooks and automation"
@@ -3010,7 +3020,7 @@
      },
      "sandbox.filesystem.allowManagedReadPathsOnly": {
       "scope": "Managed",
-      "summary": "Prevent developers from reopening read paths that your organisation blocked.",
+      "summary": "Only honours allowRead entries that come from managed settings, ignoring entries from other sources.",
       "topic": "Sandbox settings"
      },
      "sandbox.filesystem.allowRead": {
@@ -8827,6 +8837,7 @@
      {
       "keys": [
        "disableSideloadFlags",
+       "disableWindowsBashCommandSplit",
        "forceRemoteSettingsRefresh",
        "managedSourcesBehavior",
        "parentSettingsBehavior",

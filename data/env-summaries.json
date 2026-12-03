@@ -319,6 +319,10 @@
   "kind": "bool",
   "summary": "Set to 0 to leave the attribution block (client version and prompt fingerprint) off the system prompt. Direct Anthropic API caching is unaffected."
  },
+ "CLAUDE_CODE_ATTRIBUTION_PROJECT": {
+  "kind": "string",
+  "summary": "Reports usage under the named claude.ai Project via UUID or ID from the launch environment, overriding attributionProject and the organisation default under the same conditions. Needs v2.1.305 or later."
+ },
  "CLAUDE_CODE_AUTOMOUNT_ROOTS": {
   "kind": "list",
   "summary": "Automount root folders to skip when searching parent folders for CLAUDE.md, skills and .mcp.json. Absolute paths, no symlinks, separated by colons (Unix) or semicolons (Windows). Needs v2.1.323+."
@@ -817,7 +821,7 @@
  },
  "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": {
   "kind": "number",
-  "summary": "Most subagents running at once in a session before the Agent tool refuses more. Default 20. Positive whole numbers only. It adjusts the cap but can't remove it. Needs v2.1.217+."
+  "summary": "Caps how many subagents can run at once in a session before the Agent tool declines to start another. Default is at least 20; values that aren't positive whole digits are ignored."
  },
  "CLAUDE_CODE_MAX_CONTEXT_TOKENS": {
   "kind": "number",
@@ -1037,7 +1041,7 @@
  },
  "CLAUDE_CODE_RESUME_SHOWS_CUT_OFF_CALLS": {
   "kind": "bool",
-  "summary": "Set to 1 to keep interrupted tool calls, marked as cut off, when a turn is auto-continued. Otherwise they're dropped. Some calls, such as subagents, are always dropped."
+  "summary": "Set to 1 to keep interrupted tool calls, flagged as cut off, when CLAUDE_CODE_RESUME_INTERRUPTED_TURN resumes a turn. When unset they are dropped, though some calls always are."
  },
  "CLAUDE_CODE_RETRY_WATCHDOG": {
   "kind": "list",
@@ -1113,7 +1117,7 @@
  },
  "CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK": {
   "kind": "bool",
-  "summary": "Set to 1 to skip the client-side fast mode availability check, for proxies that intercept it. The API still rejects fast mode if your organisation has it disabled."
+  "summary": "Set to 1 to skip the fast mode check on the client, for proxies that catch the check request rather than reject it."
  },
  "CLAUDE_CODE_SKIP_FOUNDRY_AUTH": {
   "kind": "bool",
@@ -1172,8 +1176,8 @@
   "summary": "Set to 1 to remove credentials from the environment of subprocesses that Claude Code launches, including hooks, stdio MCP servers and Bash commands. GitHub tokens and proxy settings remain."
  },
  "CLAUDE_CODE_SYNC_PLUGIN_INSTALL": {
-  "kind": "bool",
-  "summary": "Set to 1 in -p mode to wait for plugin installation before the first query, so plugins are ready on turn one."
+  "kind": "list",
+  "summary": "Use 1 with -p in non-interactive mode so plugin setup finishes before the initial query; otherwise installation continues in the background and may miss the first turn."
  },
  "CLAUDE_CODE_SYNC_PLUGIN_INSTALL_TIMEOUT_MS": {
   "kind": "list",
@@ -1221,7 +1225,7 @@
  },
  "CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS": {
   "kind": "duration",
-  "summary": "Millisecond deadline for dialogs covered by dialogExpiry, overriding it. A value of 0 or less turns the deadline off; project and local settings ignore it."
+  "summary": "Deadline in milliseconds for dialogs covered by dialogExpiry, overriding that setting; a zero or negative figure turns it off. Not used in project or local settings."
  },
  "CLAUDE_CODE_USE_ANTHROPIC_AWS": {
   "kind": "bool",
@@ -1266,6 +1270,10 @@
  "CLAUDE_CODE_WEBFETCH_DEADLINE_MS": {
   "kind": "duration",
   "summary": "Upper limit in milliseconds for a WebFetch download, redirects included. Default 300000 (five minutes). Zero removes the limit. Plain digits only."
+ },
+ "CLAUDE_CODE_WEBFETCH_SILENCE_MS": {
+  "kind": "duration",
+  "summary": "Caps milliseconds WebFetch waits without data before failing (for example No data for 30s); 0 turns it off, though above 60000 a 60 second no-data timeout may apply. Needs v2.1.333+."
  },
  "CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR": {
   "kind": "number",
@@ -1437,7 +1445,7 @@
  },
  "ENABLE_CLAUDEAI_MCP_SERVERS": {
   "kind": "bool",
-  "summary": "Set to false to stop fetching claude.ai MCP servers, which are on by default for signed-in users. For per-project control use disableClaudeAiConnectors."
+  "summary": "Set to false to stop Claude Code fetching claude.ai MCP servers. On by default for signed-in users; in settings files use the disableClaudeAiConnectors key instead."
  },
  "ENABLE_PROMPT_CACHING_1H": {
   "kind": "bool",

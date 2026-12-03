@@ -77,6 +77,9 @@
  "disableRemotePreviewScripts": {
   "summary": "Disables scripts in HTML pages opened through SSH or WSL in the desktop app."
  },
+ "disableWindowsBashCommandSplit": {
+  "summary": "Stops Claude Code on Windows from breaking a lengthy Bash command into several arguments."
+ },
  "enableWorkflows": {
   "summary": "Enables or disables dynamic workflows, overriding your plan's default."
  },
@@ -222,7 +225,7 @@
   "summary": "Manage the paths that sandboxed commands may read from and write to."
  },
  "sandbox.filesystem.allowManagedReadPathsOnly": {
-  "summary": "Prevent developers from reopening read paths that your organisation blocked."
+  "summary": "Only honours allowRead entries that come from managed settings, ignoring entries from other sources."
  },
  "sandbox.filesystem.allowRead": {
   "summary": "Allow reading again within an area that denyRead blocks."
