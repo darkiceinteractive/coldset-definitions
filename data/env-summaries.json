@@ -333,7 +333,7 @@
  },
  "CLAUDE_CODE_AUTO_COMPACT_WINDOW": {
   "kind": "list",
-  "summary": "Sets when auto-compaction triggers by token count; must be 100000 or higher. Suffixed forms such as 200k need v2.1.304 or later."
+  "summary": "Controls the auto-compaction threshold by token count, which must be 100000 or more. Suffixed values like 200k need v2.1.304 or later."
  },
  "CLAUDE_CODE_AUTO_CONNECT_IDE": {
   "kind": "bool",
@@ -1156,8 +1156,8 @@
   "summary": "The default effort for subagents and workflow agents is low, medium, high, xhigh or max. It does not affect forks, forked skills or teammates. Needs v2.1.315 or later."
  },
  "CLAUDE_CODE_SUBAGENT_HISTORY": {
-  "kind": "bool",
-  "summary": "Setting this to 0 removes the /tasks row used to reopen subagents that have ended."
+  "kind": "list",
+  "summary": "When set to 0, removes the /tasks row labelled Earlier in this session, which shows completed subagents."
  },
  "CLAUDE_CODE_SUBAGENT_MODEL": {
   "kind": "model",
