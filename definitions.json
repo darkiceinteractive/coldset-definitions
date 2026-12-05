@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-04T22:32:25Z",
+ "generated": "2026-12-05T22:20:41Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -561,9 +561,9 @@
      "summary": "Set to 1 so each process runs its own gcpAuthRefresh or awsAuthRefresh command instead of waiting for another process to run it. Needs v2.1.286+."
     },
     {
-     "kind": "bool",
+     "kind": "list",
      "name": "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
-     "summary": "Set to 1 to disable auto memory, so no memory files are created or loaded. 0 forces it on even under --bare or autoMemoryEnabled false."
+     "summary": "Set to 1 to turn automatic memory off, or to 0 to force it on even when autoMemoryEnabled: false. While off, no memory files are made or loaded."
     },
     {
      "kind": "bool",
@@ -772,6 +772,11 @@
      "summary": "Use `1` to disable both `/ship` and `/steward`. Needs v2.1.331 or later of Claude Code."
     },
     {
+     "kind": "list",
+     "name": "CLAUDE_CODE_DISABLE_STREAM_DAMAGE_CHECK",
+     "summary": "Set to 1 to disable the check that fails streamed responses when a stream event name is damaged or missing. Then a tool call may run on incomplete input."
+    },
+    {
      "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS",
      "summary": "Set to 1 to stop sending output_config.format and its beta header, for gateways whose upstream rejects them. Other pre-release features stay on. Needs v2.1.288+."
@@ -800,6 +805,11 @@
      "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_ULTRATHINK",
      "summary": "Set to `1` to disable the `ultrathink` keyword. Needs v2.1.316 or later of Claude Code."
+    },
+    {
+     "kind": "list",
+     "name": "CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR",
+     "summary": "Set to 1 so a success result's is_error stays false when auto mode cannot check an action and an Agent SDK or claude -p run ends. Read at launch."
     },
     {
      "kind": "bool",
@@ -1250,9 +1260,9 @@
      "summary": "Set to 1 to stop passing -ExecutionPolicy Bypass when launching PowerShell, so the machine's own execution policy applies. Group Policy is never overridden either way."
     },
     {
-     "kind": "duration",
+     "kind": "list",
      "name": "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS",
-     "summary": "Maximum idle wait, in milliseconds, for background work after the final turn in -p mode. Default 600000 (10 minutes). Zero waits indefinitely."
+     "summary": "Caps idle waiting in milliseconds for background tasks like subagents and workflows after the last -p turn; the wait restarts after each turn. Default 600000; 0 waits forever."
     },
     {
      "kind": "path",
@@ -2259,6 +2269,11 @@
      "allowManagedPermissionRulesOnly": {
       "scope": "Managed",
       "topic": "Permission settings"
+     },
+     "allowedAdminConsoleOrgUUIDs": {
+      "scope": "Managed",
+      "summary": "Specifies which Enterprise Admin Console organisations a machine will accept settings from, identified by their UUIDs.",
+      "topic": "Authentication and providers"
      },
      "allowedChannelPlugins": {
       "scope": "Managed",
@@ -8791,6 +8806,7 @@
      },
      {
       "keys": [
+       "allowedAdminConsoleOrgUUIDs",
        "allowedProviders",
        "apiKeyHelper",
        "awsAuthRefresh",

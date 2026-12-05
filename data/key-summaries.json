@@ -2,6 +2,9 @@
  "allowClaudeInChromeWithManagedMcp": {
   "summary": "Allows the Claude in Chrome server to run together with a deployed managed-mcp.json."
  },
+ "allowedAdminConsoleOrgUUIDs": {
+  "summary": "Specifies which Enterprise Admin Console organisations a machine will accept settings from, identified by their UUIDs."
+ },
  "allowedProviders": {
   "summary": "Restricts which API providers a machine can use."
  },
