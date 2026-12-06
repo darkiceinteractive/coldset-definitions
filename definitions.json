@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-05T22:20:41Z",
+ "generated": "2026-12-06T22:23:41Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -481,7 +481,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_CHILD_SESSION",
-     "summary": "Set to 1 in subprocesses Claude Code launches via Bash, PowerShell, Monitor, hooks and status line. Marks a nested session, which is excluded from resume and history. Needs v2.1.172+."
+     "summary": "Marks subprocesses that Claude Code starts through Bash, PowerShell, Monitor, hooks or status line commands; stdio MCP servers are excluded. Needs v2.1.172 or later."
     },
     {
      "kind": "path",
@@ -950,7 +950,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_FORCE_SESSION_PERSISTENCE",
-     "summary": "Set to 1 to force transcript, history and claude agents registration even when launched inside another Claude Code session. Fixes a top-level session wrongly treated as nested."
+     "summary": "Set this value so a session launched inside another Claude Code session still saves its transcript and prompt history normally."
     },
     {
      "kind": "bool",
