@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-06T22:23:41Z",
+ "generated": "2026-12-08T04:26:33Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -446,7 +446,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_AUTO_MODE_SERVER",
-     "summary": "Whether the server reviews auto mode actions. 0 uses Claude Code's own classifier requests instead. Needs v2.1.271+, or v2.1.281+ on the direct Anthropic API."
+     "summary": "Controls if Claude Code requests server review of auto mode actions; `0` disables it. Requires v2.1.271 or later."
     },
     {
      "kind": "duration",
@@ -1610,9 +1610,9 @@
      "summary": "On Linux and WSL, whole GiB of available memory below which Claude Code warns. Off if unset, 0 or not plain digits. Ignored when set via settings env."
     },
     {
-     "kind": "number",
+     "kind": "duration",
      "name": "CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS",
-     "summary": "Sets the cache lifetime for pages fetched by WebFetch, in milliseconds. The default is 900000 (15 minutes); plain digits only, and changes take effect on the next launch."
+     "summary": "Sets how long WebFetch keeps fetched pages cached, in milliseconds. Default `900000` (15 minutes); plain digits only, otherwise the default stays."
     },
     {
      "kind": "duration",
@@ -2151,7 +2151,7 @@
     {
      "kind": "string",
      "name": "VERTEX_REGION_CLAUDE_FABLE_5_1",
-     "summary": "Region override for Claude Fable 5.1 on Google Cloud's Agent Platform."
+     "summary": "Overrides the region used for Claude Fable 5.1 on Google Cloud's Agent Platform."
     },
     {
      "kind": "string",
