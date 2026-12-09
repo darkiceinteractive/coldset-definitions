@@ -1280,8 +1280,8 @@
   "summary": "Upper limit in milliseconds for a WebFetch download, redirects included. Default 300000 (five minutes). Zero removes the limit. Plain digits only."
  },
  "CLAUDE_CODE_WEBFETCH_SILENCE_MS": {
-  "kind": "duration",
-  "summary": "Caps milliseconds WebFetch waits without data before failing (for example No data for 30s); 0 turns it off, though above 60000 a 60 second no-data timeout may apply. Needs v2.1.333+."
+  "kind": "number",
+  "summary": "Caps how long WebFetch tolerates no incoming data before failing, such as `No data for 30s`. Defaults to `30000` from v2.1.336; `0` disables it."
  },
  "CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR": {
   "kind": "number",
@@ -1489,7 +1489,7 @@
  },
  "IS_DEMO": {
   "kind": "bool",
-  "summary": "Any non-empty value, even 0 or false, turns on demo mode: hides your email and organisation, and skips onboarding. Unset it to turn off. Good for streaming."
+  "summary": "Set to 1 for demo mode, which hides your email and organisation from the header and /status and skips onboarding. Handy for streaming or recording."
  },
  "MAX_MCP_OUTPUT_TOKENS": {
   "kind": "number",

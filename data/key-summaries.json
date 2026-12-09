@@ -62,6 +62,9 @@
  "deniedModels": {
   "summary": "Blocks specific models even if availableModels allows them."
  },
+ "desktopMcpServersListScope": {
+  "summary": "Sets which scope the managed MCP server lists cover for servers you add through the desktop app."
+ },
  "desktopSessionCleanupPeriodDays": {
   "summary": "Sets how many days before transcripts from Claude Desktop and Cowork are cleaned up."
  },
