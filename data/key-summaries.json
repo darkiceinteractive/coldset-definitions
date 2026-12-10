@@ -56,6 +56,9 @@
  "crossSessionInbound": {
   "summary": "Decides whether Claude Code delivers other-session messages, just shows a notice, or refuses them."
  },
+ "customHeadersHelper": {
+  "summary": "Runs your own command to produce changing HTTP headers for a gateway."
+ },
  "defaultToAgentsView": {
   "summary": "When you run claude without arguments, open agent view rather than a new conversation."
  },
@@ -209,6 +212,9 @@
  "sandbox.credentials.files": {
   "summary": "Prevent or conceal reads of a credential file within the sandbox."
  },
+ "sandbox.credentials.preset": {
+  "summary": "Controls whether the sandbox conceals usual credential spots such as ~/.ssh and ~/.aws."
+ },
  "sandbox.credentials.sigv4": {
   "summary": "Decide if AWS requests using streaming, presigned, or SigV4A are blocked or allowed through."
  },
@@ -234,7 +240,7 @@
   "summary": "Only honours allowRead entries that come from managed settings, ignoring entries from other sources."
  },
  "sandbox.filesystem.allowRead": {
-  "summary": "Allow reading again within an area that denyRead blocks."
+  "summary": "Re-enables reading in a region that denyRead blocks or that is hidden by default."
  },
  "sandbox.filesystem.allowWrite": {
   "summary": "Specify additional paths where sandboxed commands may write."

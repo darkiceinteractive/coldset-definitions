@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-09T01:19:53Z",
+ "generated": "2026-12-10T05:45:11Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -436,7 +436,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_AUTO_CONNECT_IDE",
-     "summary": "Overrides automatic IDE connection. false stops the auto connect inside an IDE terminal. true forces an attempt when detection fails, such as under tmux. Beats the autoConnectIde setting."
+     "summary": "Overrides automatic IDE linking: false blocks it, true forces an attempt when detection fails, and it beats the autoConnectIde global setting."
     },
     {
      "kind": "model",
@@ -446,7 +446,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_AUTO_MODE_SERVER",
-     "summary": "Controls if Claude Code requests server review of auto mode actions; `0` disables it. Requires v2.1.271 or later."
+     "summary": "Decides whether the server reviews auto mode actions; 0 stops the asking. Needs v2.1.271 or later, and v2.1.281 for direct Anthropic API connections."
     },
     {
      "kind": "duration",
@@ -510,6 +510,11 @@
      "summary": "Removed in v2.1.186 and now does nothing. Use API_TIMEOUT_MS, or CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS for the response-header phase of streaming."
     },
     {
+     "kind": "duration",
+     "name": "CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS",
+     "summary": "Sets how often in milliseconds Claude Code refreshes headers from customHeadersHelper, defaulting to 300000 (five minutes); requires v2.1.341 or newer."
+    },
+    {
      "kind": "path",
      "name": "CLAUDE_CODE_DEBUG_LOGS_DIR",
      "summary": "Chooses where the debug log goes. Despite its name this is a file, and debug mode must be turned on separately. Default is ~/.claude/debug/<session-id>.txt."
@@ -533,6 +538,11 @@
      "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_ADVISOR_TOOL",
      "summary": "Set to 1 to disable the advisor tool. The /advisor command goes away, advisorModel is ignored, and the --advisor flag is accepted but does nothing."
+    },
+    {
+     "kind": "bool",
+     "name": "CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES",
+     "summary": "Set to 1 to stop progress summary requests for subagents; they keep working without them. Overrides agentProgressSummaries and needs v2.1.318 or later."
     },
     {
      "kind": "bool",
@@ -1317,7 +1327,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_RESUME_INTERRUPTED_TURN",
-     "summary": "Set to 1 to automatically continue a session that ended mid-turn, so SDK callers needn't resend the prompt. Unset or 0 turns it off."
+     "summary": "Set to 1 to pick up automatically when the last session stopped mid-turn, handy in SDK mode. Unset it or use 0 to switch this off."
     },
     {
      "kind": "duration",
@@ -1332,7 +1342,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_RESUME_SHOWS_CUT_OFF_CALLS",
-     "summary": "Set to 1 to keep interrupted tool calls, flagged as cut off, when CLAUDE_CODE_RESUME_INTERRUPTED_TURN resumes a turn. When unset they are dropped, though some calls always are."
+     "summary": "Set to 1 to retain interrupted tool calls, flagged as cut off, when a resumed turn continues; otherwise they are dropped. Needs v2.1.309 or later."
     },
     {
      "kind": "list",
@@ -2468,6 +2478,11 @@
       "summary": "Decides whether Claude Code delivers other-session messages, just shows a notice, or refuses them.",
       "topic": "Agents, sessions, and worktrees"
      },
+     "customHeadersHelper": {
+      "scope": "User or managed",
+      "summary": "Runs your own command to produce changing HTTP headers for a gateway.",
+      "topic": "Authentication and providers"
+     },
      "defaultShell": {
       "scope": "Any file",
       "topic": "Interface and terminal"
@@ -3003,6 +3018,11 @@
       "summary": "Prevent or conceal reads of a credential file within the sandbox.",
       "topic": "Sandbox settings"
      },
+     "sandbox.credentials.preset": {
+      "scope": "User or managed",
+      "summary": "Controls whether the sandbox conceals usual credential spots such as ~/.ssh and ~/.aws.",
+      "topic": "Sandbox settings"
+     },
      "sandbox.credentials.sigv4": {
       "scope": "User or managed",
       "summary": "Decide if AWS requests using streaming, presigned, or SigV4A are blocked or allowed through.",
@@ -3045,7 +3065,7 @@
      },
      "sandbox.filesystem.allowRead": {
       "scope": "Any file",
-      "summary": "Allow reading again within an area that denyRead blocks.",
+      "summary": "Re-enables reading in a region that denyRead blocks or that is hidden by default.",
       "topic": "Sandbox settings"
      },
      "sandbox.filesystem.allowWrite": {
@@ -8610,6 +8630,7 @@
        "sandbox.credentials.awsPairs",
        "sandbox.credentials.envVars",
        "sandbox.credentials.files",
+       "sandbox.credentials.preset",
        "sandbox.credentials.sigv4",
        "sandbox.enableWeakerNestedSandbox",
        "sandbox.enableWeakerNetworkIsolation",
@@ -8817,6 +8838,7 @@
        "apiKeyHelper",
        "awsAuthRefresh",
        "awsCredentialExport",
+       "customHeadersHelper",
        "enforceAnthropicSignIn",
        "forceLoginGatewayUrl",
        "forceLoginMethod",
