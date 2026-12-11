@@ -1104,8 +1104,8 @@
   "summary": "Command prefix wrapping spawned shell commands: Bash tool calls, hooks, status line and stdio MCP startup. The wrapper gets the command as one quoted argument and must re-evaluate it."
  },
  "CLAUDE_CODE_SIMPLE": {
-  "kind": "bool",
-  "summary": "Set to 1 for a minimal system prompt, Bash, file read, file edit tools. MCP tools --mcp-config remain. OAuth, keychain credentials are ignored; set ANTHROPIC_API_KEY or apiKeyHelper. Same as --bare."
+  "kind": "list",
+  "summary": "Set to 1 for a minimal prompt with Bash, file read and edit tools; --mcp-config MCP tools remain. For Anthropic API use ANTHROPIC_API_KEY or apiKeyHelper in --settings; same as --bare."
  },
  "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": {
   "kind": "bool",

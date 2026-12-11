@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-10T05:45:11Z",
+ "generated": "2026-12-11T07:39:08Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -1400,9 +1400,9 @@
      "summary": "Command prefix wrapping spawned shell commands: Bash tool calls, hooks, status line and stdio MCP startup. The wrapper gets the command as one quoted argument and must re-evaluate it."
     },
     {
-     "kind": "bool",
+     "kind": "list",
      "name": "CLAUDE_CODE_SIMPLE",
-     "summary": "Set to 1 for a minimal system prompt, Bash, file read, file edit tools. MCP tools --mcp-config remain. OAuth, keychain credentials are ignored; set ANTHROPIC_API_KEY or apiKeyHelper. Same as --bare."
+     "summary": "Set to 1 for a minimal prompt with Bash, file read and edit tools; --mcp-config MCP tools remain. For Anthropic API use ANTHROPIC_API_KEY or apiKeyHelper in --settings; same as --bare."
     },
     {
      "kind": "bool",
