@@ -229,7 +229,7 @@
  },
  "CCR_FORCE_BUNDLE": {
   "kind": "bool",
-  "summary": "Set to 1 so claude --cloud bundles and uploads the local repository rather than cloning from its remote."
+  "summary": "Set to 1 and claude --cloud will bundle your local repo then upload it; feature-flag fetching is required."
  },
  "CLAUDECODE": {
   "kind": "bool",
@@ -401,7 +401,7 @@
  },
  "CLAUDE_CODE_DEBUG_LOGS_DIR": {
   "kind": "path",
-  "summary": "Chooses where the debug log goes. Despite its name this is a file, and debug mode must be turned on separately. Default is ~/.claude/debug/<session-id>.txt."
+  "summary": "Changes where debug logs go. Turn on debug with --debug, /debug or DEBUG; --debug-file handles both. Default: ~/.claude/debug/<session-id>.txt."
  },
  "CLAUDE_CODE_DEBUG_LOG_LEVEL": {
   "kind": "string",
@@ -604,8 +604,8 @@
   "summary": "Set to 1 to ask for uncompressed responses if a proxy leaves compressed output incomplete. Skip on self hosted runners and Remote Control; ignored in project/local settings; needs v2.1.331+."
  },
  "CLAUDE_CODE_DISABLE_SHELL_HEAD_START": {
-  "kind": "list",
-  "summary": "Set to 1 to stop startup files running early while Claude composes the first Bash command. Needs v2.1.327 or newer."
+  "kind": "bool",
+  "summary": "Set to 1 to stop early shell startup file runs while Claude prepares the first Bash command. On Windows it additionally disables PowerShell's early start. Needs v2.1.327 or later."
  },
  "CLAUDE_CODE_DISABLE_SHIP": {
   "kind": "list",
@@ -901,7 +901,7 @@
  },
  "CLAUDE_CODE_NEW_INIT": {
   "kind": "bool",
-  "summary": "Set to 1 to make /init an interactive setup that asks which files to create (CLAUDE.md, skills, hooks) first. Without it, /init writes CLAUDE.md automatically."
+  "summary": "Set to 1 and /init uses an interactive setup flow. It asks which files to create, such as CLAUDE.md, skills and hooks, then explores and writes them."
  },
  "CLAUDE_CODE_NONBLOCKING_STDOUT": {
   "kind": "bool",
@@ -937,7 +937,7 @@
  },
  "CLAUDE_CODE_OTEL_DIAG_STDERR": {
   "kind": "bool",
-  "summary": "Set to 1 to print OpenTelemetry exporter diagnostic errors to stderr. Otherwise they only show with --debug, so a broken exporter fails silently."
+  "summary": "Set to 1 to send OpenTelemetry exporter diagnostics, for example a Prometheus port clash, to stderr during -p or Agent SDK runs. Otherwise switch on --debug. Needs v2.1.179 or later."
  },
  "CLAUDE_CODE_OTEL_FLUSH_TIMEOUT_MS": {
   "kind": "duration",
@@ -1149,7 +1149,7 @@
  },
  "CLAUDE_CODE_SKIP_PROMPT_HISTORY": {
   "kind": "bool",
-  "summary": "Set to 1 to stop writing prompt history and transcripts to disk. Such sessions won't appear in --resume, --continue or up-arrow history."
+  "summary": "Set to 1 and interactive, -p or Agent SDK sessions will not save prompt history or transcripts to disk. Good for short-lived scripted sessions."
  },
  "CLAUDE_CODE_SKIP_VERTEX_AUTH": {
   "kind": "bool",
@@ -1265,7 +1265,7 @@
  },
  "CLAUDE_CODE_USE_POWERSHELL_TOOL": {
   "kind": "bool",
-  "summary": "Controls the PowerShell tool. Auto-enabled on Windows without Git Bash. Set 1 to enable (needs pwsh on Linux, macOS and WSL) or 0 to disable."
+  "summary": "Linux, macOS or WSL: set 1 to turn on PowerShell, with pwsh on PATH. Windows uses Git Bash and account type; 0 disables, while cloud Git Bash sessions need 1."
  },
  "CLAUDE_CODE_USE_VERTEX": {
   "kind": "bool",
@@ -1501,7 +1501,7 @@
  },
  "MAX_MCP_OUTPUT_TOKENS": {
   "kind": "number",
-  "summary": "Most tokens allowed in an MCP tool response. Default 25000, with a warning above 10000. Very long text results from unannotated tools are saved to a file."
+  "summary": "Caps MCP tool reply tokens; default 25000. Tools declaring anthropic/maxResultSizeChars use that text character cap, while images still count here; unannotated text over 50000 characters goes into a file."
  },
  "MAX_STRUCTURED_OUTPUT_RETRIES": {
   "kind": "number",
@@ -1517,11 +1517,11 @@
  },
  "MCP_CONNECTION_NONBLOCKING": {
   "kind": "bool",
-  "summary": "MCP servers connect in the background by default. Set to 0 to make startup wait for them before the first query. alwaysLoad servers still cause a wait."
+  "summary": "Set to 0 so non-interactive sessions wait for MCP servers during start-up. In -p without stream-json input, pending servers are awaited before the first turn; --mcp-config allows a longer deadline."
  },
  "MCP_CONNECT_TIMEOUT_MS": {
   "kind": "duration",
-  "summary": "Milliseconds blocking MCP startup waits for the connection batch before capturing the tool list. Default 5000. Slow servers keep connecting in the background."
+  "summary": "Sets the millisecond limit for blocking MCP start-up waiting on its connection batch in non-interactive runs; default 5000. Used when MCP_CONNECTION_NONBLOCKING=0 or servers have alwaysLoad: true."
  },
  "MCP_DISCOVERY_CACHE": {
   "kind": "bool",

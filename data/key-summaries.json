@@ -170,6 +170,9 @@
  "prStatusFooterEnabled": {
   "summary": "Disable the PR review status badge in the prompt footer and its pull request check."
  },
+ "precomputeCompactionEnabled": {
+  "summary": "Stops Claude Code pre-writing the compaction summary while context still has room."
+ },
  "prependPlugins": {
   "summary": "Run your organisation's mods ahead of every user-installed mod."
  },
@@ -186,46 +189,49 @@
   "summary": "Allow sandboxed commands to send Apple Events on macOS."
  },
  "sandbox.allowNestedUserNamespaces": {
-  "summary": "Allow sandboxed commands to make user namespaces in Linux and WSL2."
+  "summary": "Permits processes inside the sandbox to create nested user namespaces under Linux and WSL2."
+ },
+ "sandbox.allowNewRepositories": {
+  "summary": "Allows sandboxed commands on macOS to copy or make Git repositories inside your working directory."
  },
  "sandbox.allowUnsandboxedCommands": {
-  "summary": "Allow Claude to run a blocked command again outside the sandbox, or forbid that."
+  "summary": "Controls whether Claude can attempt a blocked command beyond the sandbox or must refuse it."
  },
  "sandbox.autoAllowBashIfSandboxed": {
-  "summary": "Run sandboxed commands without asking for permission."
+  "summary": "Runs sandboxed Bash commands without asking for a permission prompt."
  },
  "sandbox.bwrapPath": {
   "summary": "Point the sandbox to a bubblewrap binary outside `PATH`."
  },
  "sandbox.credentials": {
-  "summary": "Conceal or obscure credential files and variables within the sandbox."
+  "summary": "Sets how sandboxed commands treat credential files and environment variables, by denying or masking them."
  },
  "sandbox.credentials.allowPlaintextInject": {
-  "summary": "Permits masked credentials to be injected into plain HTTP services on test networks you trust."
+  "summary": "Allows hidden credentials to reach unencrypted HTTP endpoints on trusted test networks."
  },
  "sandbox.credentials.awsPairs": {
-  "summary": "Combine custom AWS key variables into a single credential used when re-signing AWS requests."
+  "summary": "Joins specially named AWS key variables to form one credential so requests can be signed again."
  },
  "sandbox.credentials.envVars": {
-  "summary": "Remove or hide an environment variable within the sandbox."
+  "summary": "Denies or masks a named environment variable for sandboxed commands."
  },
  "sandbox.credentials.files": {
-  "summary": "Prevent or conceal reads of a credential file within the sandbox."
+  "summary": "Prevents or hides reading a credential file within the sandbox."
  },
  "sandbox.credentials.preset": {
-  "summary": "Controls whether the sandbox conceals usual credential spots such as ~/.ssh and ~/.aws."
+  "summary": "Picks if the sandbox conceals usual credential places like ~/.ssh and ~/.aws."
  },
  "sandbox.credentials.sigv4": {
-  "summary": "Decide if AWS requests using streaming, presigned, or SigV4A are blocked or allowed through."
+  "summary": "Decides if AWS streaming, presigned, or SigV4A calls are blocked or allowed through."
  },
  "sandbox.enableWeakerNestedSandbox": {
   "summary": "Allow the Linux sandbox to run within an unprivileged container."
  },
  "sandbox.enableWeakerNetworkIsolation": {
-  "summary": "Enable gh, gcloud, and terraform to check TLS through a MITM proxy in the macOS sandbox."
+  "summary": "Allows gh, gcloud, and terraform to check TLS through a MITM proxy within the macOS sandbox."
  },
  "sandbox.enabled": {
-  "summary": "Enable Bash sandboxing for macOS, Linux, and WSL2."
+  "summary": "Activates sandboxing for Bash shells across macOS, Linux, and WSL2."
  },
  "sandbox.excludedCommands": {
   "summary": "List commands that Claude Code may run outside the sandbox."
@@ -234,10 +240,10 @@
   "summary": "Stop startup if the sandbox is unavailable rather than running unsandboxed, except on Anthropic-hosted systems."
  },
  "sandbox.filesystem": {
-  "summary": "Manage the paths that sandboxed commands may read from and write to."
+  "summary": "Sets which paths sandboxed commands may read and write."
  },
  "sandbox.filesystem.allowManagedReadPathsOnly": {
-  "summary": "Only honours allowRead entries that come from managed settings, ignoring entries from other sources."
+  "summary": "Limits allowRead to entries supplied by managed settings."
  },
  "sandbox.filesystem.allowRead": {
   "summary": "Re-enables reading in a region that denyRead blocks or that is hidden by default."
@@ -252,13 +258,13 @@
   "summary": "Prevent sandboxed commands from writing to particular paths."
  },
  "sandbox.filesystem.disabled": {
-  "summary": "Disable filesystem isolation but keep network isolation active."
+  "summary": "Disables filesystem isolation but leaves network isolation active."
  },
  "sandbox.ignoreViolations": {
   "summary": "Suppress violation reports for paths that a command is likely to check."
  },
  "sandbox.network": {
-  "summary": "Manage the hosts, ports, and sockets that sandboxed commands can access."
+  "summary": "Defines the hosts, ports, and sockets that sandboxed commands may contact."
  },
  "sandbox.network.allowAllUnixSockets": {
   "summary": "Permit sandboxed commands to connect to all Unix sockets."
@@ -270,7 +276,7 @@
   "summary": "Allow macOS sandboxed tools such as iOS Simulator or Playwright to access their XPC services."
  },
  "sandbox.network.allowManagedDomainsOnly": {
-  "summary": "Restrict the network allowlist to only managed settings."
+  "summary": "Restricts the network allowlist to entries from managed settings."
  },
  "sandbox.network.allowUnixSockets": {
   "summary": "Specify Unix socket paths that sandboxed commands may use on macOS."
@@ -282,16 +288,16 @@
   "summary": "Deny domains for sandboxed commands even if an allowed wildcard covers them."
  },
  "sandbox.network.httpProxyPort": {
-  "summary": "Send sandbox HTTP traffic through a custom proxy on this port."
+  "summary": "Directs HTTP traffic from the sandbox via a proxy port you choose."
  },
  "sandbox.network.socksProxyPort": {
-  "summary": "Send sandbox SOCKS traffic through a custom proxy on this port."
+  "summary": "Directs SOCKS traffic from the sandbox via a proxy port you choose."
  },
  "sandbox.network.strictAllowlist": {
-  "summary": "Deny hosts not on the allowlist rather than prompting."
+  "summary": "Rejects hosts outside the allowlist rather than asking for approval."
  },
  "sandbox.network.tlsTerminate": {
-  "summary": "Make the sandbox proxy end TLS so it can inspect HTTPS requests."
+  "summary": "Lets the sandbox proxy end TLS so it can inspect HTTPS requests."
  },
  "sandbox.ripgrep": {
   "summary": "Use a custom ripgrep binary within the sandbox."
@@ -327,10 +333,10 @@
   "summary": "Change models automatically or halt when a safety classifier raises a flag."
  },
  "syncClaudeAiPlugins": {
-  "summary": "Halt loading of plugins that your claude.ai account has enabled and cease downloading new ones."
+  "summary": "Prevents terminal sessions from loading claude.ai account plugins and from fetching new ones."
  },
  "syncClaudeAiSkills": {
-  "summary": "Halt loading of skills that your claude.ai account has enabled and cease downloading new ones."
+  "summary": "Prevents terminal sessions from fetching claude.ai account skills."
  },
  "taskOutputMaxChars": {
   "summary": "Removed in v2.1.277 along with the TaskOutput tool it sized."

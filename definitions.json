@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-11T07:39:08Z",
+ "generated": "2026-12-12T07:46:03Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -299,7 +299,7 @@
     {
      "kind": "bool",
      "name": "CCR_FORCE_BUNDLE",
-     "summary": "Set to 1 so claude --cloud bundles and uploads the local repository rather than cloning from its remote."
+     "summary": "Set to 1 and claude --cloud will bundle your local repo then upload it; feature-flag fetching is required."
     },
     {
      "kind": "bool",
@@ -517,7 +517,7 @@
     {
      "kind": "path",
      "name": "CLAUDE_CODE_DEBUG_LOGS_DIR",
-     "summary": "Chooses where the debug log goes. Despite its name this is a file, and debug mode must be turned on separately. Default is ~/.claude/debug/<session-id>.txt."
+     "summary": "Changes where debug logs go. Turn on debug with --debug, /debug or DEBUG; --debug-file handles both. Default: ~/.claude/debug/<session-id>.txt."
     },
     {
      "kind": "string",
@@ -772,9 +772,9 @@
      "summary": "Set to 1 to ask for uncompressed responses if a proxy leaves compressed output incomplete. Skip on self hosted runners and Remote Control; ignored in project/local settings; needs v2.1.331+."
     },
     {
-     "kind": "list",
+     "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_SHELL_HEAD_START",
-     "summary": "Set to 1 to stop startup files running early while Claude composes the first Bash command. Needs v2.1.327 or newer."
+     "summary": "Set to 1 to stop early shell startup file runs while Claude prepares the first Bash command. On Windows it additionally disables PowerShell's early start. Needs v2.1.327 or later."
     },
     {
      "kind": "list",
@@ -1146,7 +1146,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_NEW_INIT",
-     "summary": "Set to 1 to make /init an interactive setup that asks which files to create (CLAUDE.md, skills, hooks) first. Without it, /init writes CLAUDE.md automatically."
+     "summary": "Set to 1 and /init uses an interactive setup flow. It asks which files to create, such as CLAUDE.md, skills and hooks, then explores and writes them."
     },
     {
      "kind": "bool",
@@ -1192,7 +1192,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_OTEL_DIAG_STDERR",
-     "summary": "Set to 1 to print OpenTelemetry exporter diagnostic errors to stderr. Otherwise they only show with --debug, so a broken exporter fails silently."
+     "summary": "Set to 1 to send OpenTelemetry exporter diagnostics, for example a Prometheus port clash, to stderr during -p or Agent SDK runs. Otherwise switch on --debug. Needs v2.1.179 or later."
     },
     {
      "kind": "duration",
@@ -1457,7 +1457,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_SKIP_PROMPT_HISTORY",
-     "summary": "Set to 1 to stop writing prompt history and transcripts to disk. Such sessions won't appear in --resume, --continue or up-arrow history."
+     "summary": "Set to 1 and interactive, -p or Agent SDK sessions will not save prompt history or transcripts to disk. Good for short-lived scripted sessions."
     },
     {
      "kind": "bool",
@@ -1602,7 +1602,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_USE_POWERSHELL_TOOL",
-     "summary": "Controls the PowerShell tool. Auto-enabled on Windows without Git Bash. Set 1 to enable (needs pwsh on Linux, macOS and WSL) or 0 to disable."
+     "summary": "Linux, macOS or WSL: set 1 to turn on PowerShell, with pwsh on PATH. Windows uses Git Bash and account type; 0 disables, while cloud Git Bash sessions need 1."
     },
     {
      "kind": "bool",
@@ -1900,7 +1900,7 @@
     {
      "kind": "number",
      "name": "MAX_MCP_OUTPUT_TOKENS",
-     "summary": "Most tokens allowed in an MCP tool response. Default 25000, with a warning above 10000. Very long text results from unannotated tools are saved to a file."
+     "summary": "Caps MCP tool reply tokens; default 25000. Tools declaring anthropic/maxResultSizeChars use that text character cap, while images still count here; unannotated text over 50000 characters goes into a file."
     },
     {
      "kind": "number",
@@ -1920,12 +1920,12 @@
     {
      "kind": "bool",
      "name": "MCP_CONNECTION_NONBLOCKING",
-     "summary": "MCP servers connect in the background by default. Set to 0 to make startup wait for them before the first query. alwaysLoad servers still cause a wait."
+     "summary": "Set to 0 so non-interactive sessions wait for MCP servers during start-up. In -p without stream-json input, pending servers are awaited before the first turn; --mcp-config allows a longer deadline."
     },
     {
      "kind": "duration",
      "name": "MCP_CONNECT_TIMEOUT_MS",
-     "summary": "Milliseconds blocking MCP startup waits for the connection batch before capturing the tool list. Default 5000. Slow servers keep connecting in the background."
+     "summary": "Sets the millisecond limit for blocking MCP start-up waiting on its connection batch in non-interactive runs; default 5000. Used when MCP_CONNECTION_NONBLOCKING=0 or servers have alwaysLoad: true."
     },
     {
      "kind": "bool",
@@ -2912,6 +2912,11 @@
       "scope": "Any file",
       "topic": "Git and attribution"
      },
+     "precomputeCompactionEnabled": {
+      "scope": "Any file",
+      "summary": "Stops Claude Code pre-writing the compaction summary while context still has room.",
+      "topic": "Memory and context"
+     },
      "preferredNotifChannel": {
       "scope": "Any file",
       "topic": "Remote, desktop, and notifications"
@@ -2975,17 +2980,22 @@
      },
      "sandbox.allowNestedUserNamespaces": {
       "scope": "User or managed",
-      "summary": "Allow sandboxed commands to make user namespaces in Linux and WSL2.",
+      "summary": "Permits processes inside the sandbox to create nested user namespaces under Linux and WSL2.",
+      "topic": "Sandbox settings"
+     },
+     "sandbox.allowNewRepositories": {
+      "scope": "User or managed",
+      "summary": "Allows sandboxed commands on macOS to copy or make Git repositories inside your working directory.",
       "topic": "Sandbox settings"
      },
      "sandbox.allowUnsandboxedCommands": {
       "scope": "Any file",
-      "summary": "Allow Claude to run a blocked command again outside the sandbox, or forbid that.",
+      "summary": "Controls whether Claude can attempt a blocked command beyond the sandbox or must refuse it.",
       "topic": "Sandbox settings"
      },
      "sandbox.autoAllowBashIfSandboxed": {
       "scope": "Any file",
-      "summary": "Run sandboxed commands without asking for permission.",
+      "summary": "Runs sandboxed Bash commands without asking for a permission prompt.",
       "topic": "Sandbox settings"
      },
      "sandbox.bwrapPath": {
@@ -2995,37 +3005,37 @@
      },
      "sandbox.credentials": {
       "scope": "Any file",
-      "summary": "Conceal or obscure credential files and variables within the sandbox.",
+      "summary": "Sets how sandboxed commands treat credential files and environment variables, by denying or masking them.",
       "topic": "Sandbox settings"
      },
      "sandbox.credentials.allowPlaintextInject": {
       "scope": "User or managed",
-      "summary": "Permits masked credentials to be injected into plain HTTP services on test networks you trust.",
+      "summary": "Allows hidden credentials to reach unencrypted HTTP endpoints on trusted test networks.",
       "topic": "Sandbox settings"
      },
      "sandbox.credentials.awsPairs": {
       "scope": "User or managed",
-      "summary": "Combine custom AWS key variables into a single credential used when re-signing AWS requests.",
+      "summary": "Joins specially named AWS key variables to form one credential so requests can be signed again.",
       "topic": "Sandbox settings"
      },
      "sandbox.credentials.envVars": {
       "scope": "Any file",
-      "summary": "Remove or hide an environment variable within the sandbox.",
+      "summary": "Denies or masks a named environment variable for sandboxed commands.",
       "topic": "Sandbox settings"
      },
      "sandbox.credentials.files": {
       "scope": "Any file",
-      "summary": "Prevent or conceal reads of a credential file within the sandbox.",
+      "summary": "Prevents or hides reading a credential file within the sandbox.",
       "topic": "Sandbox settings"
      },
      "sandbox.credentials.preset": {
       "scope": "User or managed",
-      "summary": "Controls whether the sandbox conceals usual credential spots such as ~/.ssh and ~/.aws.",
+      "summary": "Picks if the sandbox conceals usual credential places like ~/.ssh and ~/.aws.",
       "topic": "Sandbox settings"
      },
      "sandbox.credentials.sigv4": {
       "scope": "User or managed",
-      "summary": "Decide if AWS requests using streaming, presigned, or SigV4A are blocked or allowed through.",
+      "summary": "Decides if AWS streaming, presigned, or SigV4A calls are blocked or allowed through.",
       "topic": "Sandbox settings"
      },
      "sandbox.enableWeakerNestedSandbox": {
@@ -3035,12 +3045,12 @@
      },
      "sandbox.enableWeakerNetworkIsolation": {
       "scope": "Any file",
-      "summary": "Enable gh, gcloud, and terraform to check TLS through a MITM proxy in the macOS sandbox.",
+      "summary": "Allows gh, gcloud, and terraform to check TLS through a MITM proxy within the macOS sandbox.",
       "topic": "Sandbox settings"
      },
      "sandbox.enabled": {
       "scope": "Any file",
-      "summary": "Enable Bash sandboxing for macOS, Linux, and WSL2.",
+      "summary": "Activates sandboxing for Bash shells across macOS, Linux, and WSL2.",
       "topic": "Sandbox settings"
      },
      "sandbox.excludedCommands": {
@@ -3055,12 +3065,12 @@
      },
      "sandbox.filesystem": {
       "scope": "Any file",
-      "summary": "Manage the paths that sandboxed commands may read from and write to.",
+      "summary": "Sets which paths sandboxed commands may read and write.",
       "topic": "Sandbox settings"
      },
      "sandbox.filesystem.allowManagedReadPathsOnly": {
       "scope": "Managed",
-      "summary": "Only honours allowRead entries that come from managed settings, ignoring entries from other sources.",
+      "summary": "Limits allowRead to entries supplied by managed settings.",
       "topic": "Sandbox settings"
      },
      "sandbox.filesystem.allowRead": {
@@ -3085,7 +3095,7 @@
      },
      "sandbox.filesystem.disabled": {
       "scope": "User or managed",
-      "summary": "Disable filesystem isolation but keep network isolation active.",
+      "summary": "Disables filesystem isolation but leaves network isolation active.",
       "topic": "Sandbox settings"
      },
      "sandbox.ignoreViolations": {
@@ -3095,7 +3105,7 @@
      },
      "sandbox.network": {
       "scope": "Any file",
-      "summary": "Manage the hosts, ports, and sockets that sandboxed commands can access.",
+      "summary": "Defines the hosts, ports, and sockets that sandboxed commands may contact.",
       "topic": "Sandbox settings"
      },
      "sandbox.network.allowAllUnixSockets": {
@@ -3115,7 +3125,7 @@
      },
      "sandbox.network.allowManagedDomainsOnly": {
       "scope": "Managed",
-      "summary": "Restrict the network allowlist to only managed settings.",
+      "summary": "Restricts the network allowlist to entries from managed settings.",
       "topic": "Sandbox settings"
      },
      "sandbox.network.allowUnixSockets": {
@@ -3135,22 +3145,22 @@
      },
      "sandbox.network.httpProxyPort": {
       "scope": "Any file",
-      "summary": "Send sandbox HTTP traffic through a custom proxy on this port.",
+      "summary": "Directs HTTP traffic from the sandbox via a proxy port you choose.",
       "topic": "Sandbox settings"
      },
      "sandbox.network.socksProxyPort": {
       "scope": "Any file",
-      "summary": "Send sandbox SOCKS traffic through a custom proxy on this port.",
+      "summary": "Directs SOCKS traffic from the sandbox via a proxy port you choose.",
       "topic": "Sandbox settings"
      },
      "sandbox.network.strictAllowlist": {
       "scope": "User or managed",
-      "summary": "Deny hosts not on the allowlist rather than prompting.",
+      "summary": "Rejects hosts outside the allowlist rather than asking for approval.",
       "topic": "Sandbox settings"
      },
      "sandbox.network.tlsTerminate": {
       "scope": "User or managed",
-      "summary": "Make the sandbox proxy end TLS so it can inspect HTTPS requests.",
+      "summary": "Lets the sandbox proxy end TLS so it can inspect HTTPS requests.",
       "topic": "Sandbox settings"
      },
      "sandbox.ripgrep": {
@@ -3274,12 +3284,12 @@
      },
      "syncClaudeAiPlugins": {
       "scope": "User, local, or managed",
-      "summary": "Halt loading of plugins that your claude.ai account has enabled and cease downloading new ones.",
+      "summary": "Prevents terminal sessions from loading claude.ai account plugins and from fetching new ones.",
       "topic": "Plugins and skills"
      },
      "syncClaudeAiSkills": {
       "scope": "User, local, or managed",
-      "summary": "Halt loading of skills that your claude.ai account has enabled and cease downloading new ones.",
+      "summary": "Prevents terminal sessions from fetching claude.ai account skills.",
       "topic": "Plugins and skills"
      },
      "syntaxHighlightingDisabled": {
@@ -8622,6 +8632,7 @@
        "sandbox",
        "sandbox.allowAppleEvents",
        "sandbox.allowNestedUserNamespaces",
+       "sandbox.allowNewRepositories",
        "sandbox.allowUnsandboxedCommands",
        "sandbox.autoAllowBashIfSandboxed",
        "sandbox.bwrapPath",
@@ -8675,6 +8686,7 @@
        "fileCheckpointingEnabled",
        "idleCompaction",
        "plansDirectory",
+       "precomputeCompactionEnabled",
        "skillListingBudgetFraction",
        "skillListingMaxDescChars",
        "taskOutputMaxChars"
