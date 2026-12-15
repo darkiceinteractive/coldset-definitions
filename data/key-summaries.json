@@ -104,6 +104,9 @@
  "idleCompaction": {
   "summary": "Prevents Claude Code from compacting lengthy conversations after you step away."
  },
+ "inferenceIdpOidc": {
+  "summary": "Configures OpenID Connect so developers can authenticate to your LLM gateway with company accounts."
+ },
  "isolatePeerMachines": {
   "summary": "Asks for your approval before Claude messages your session on another machine."
  },

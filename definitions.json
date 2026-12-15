@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-12T07:46:03Z",
+ "generated": "2026-12-15T12:02:19Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -2733,6 +2733,11 @@
      "includeGitInstructions": {
       "scope": "Any file",
       "topic": "Git and attribution"
+     },
+     "inferenceIdpOidc": {
+      "scope": "Managed",
+      "summary": "Configures OpenID Connect so developers can authenticate to your LLM gateway with company accounts.",
+      "topic": "Authentication and providers"
      },
      "inputNeededNotifEnabled": {
       "scope": "Any file",
@@ -8857,6 +8862,7 @@
        "forceLoginOrgUUID",
        "gatewayInternalNetworks",
        "gcpAuthRefresh",
+       "inferenceIdpOidc",
        "otelHeadersHelper"
       ],
       "title": "Authentication and providers"

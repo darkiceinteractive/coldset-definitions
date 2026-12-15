@@ -465,6 +465,7 @@
  "key:feedbackDrafts": "fd914685d5c97187",
  "key:gatewayInternalNetworks": "64c8dd2e5d7780c4",
  "key:idleCompaction": "955039056972f099",
+ "key:inferenceIdpOidc": "6ef731bfd7e60a4d",
  "key:isolatePeerMachines": "0a656ecfe2fae947",
  "key:keybindingFlavor": "422cf1503e660509",
  "key:leftArrowOpensAgents": "715fe71e1a2e6499",
