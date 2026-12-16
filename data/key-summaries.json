@@ -311,6 +311,9 @@
  "sandbox.socatPath": {
   "summary": "Set the sandbox proxy to use a socat executable found outside PATH."
  },
+ "showNotificationPreviews": {
+  "summary": "Controls whether desktop notifications include a preview of the conversation. Turn off to hide message content from notification banners."
+ },
  "skipAutoPermissionPrompt": {
   "summary": "Skip the initial notice when you enter auto mode yourself instead of through the built-in default."
  },

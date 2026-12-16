@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-16T07:26:19Z",
+ "generated": "2026-12-16T22:41:51Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -62,7 +62,12 @@
     {
      "kind": "list",
      "name": "ANTHROPIC_BETAS",
-     "summary": "Comma-separated extra anthropic-beta header values to send. Lets you try an API beta early. Unlike the --betas flag, it works with every auth method."
+     "summary": "Adds extra anthropic-beta header values to API requests as a comma separated list. Use it to enable a beta before native support arrives, even with a claude.ai subscription."
+    },
+    {
+     "kind": "path",
+     "name": "ANTHROPIC_CONFIG_DIR",
+     "summary": "Changes where Claude Code looks for the Anthropic configuration directory holding your Anthropic profiles."
     },
     {
      "kind": "string",
@@ -423,6 +428,11 @@
      "summary": "Automount root folders to skip when searching parent folders for CLAUDE.md, skills and .mcp.json. Absolute paths, no symlinks, separated by colons (Unix) or semicolons (Windows). Needs v2.1.323+."
     },
     {
+     "kind": "duration",
+     "name": "CLAUDE_CODE_AUTO_BACKGROUND_TIMEOUT_MS",
+     "summary": "After this many milliseconds, a main conversation foreground Bash or PowerShell command goes to the background when that beats its timeout. Default unset; lowest value 2000."
+    },
+    {
      "kind": "number",
      "name": "CLAUDE_CODE_AUTO_BACKGROUND_WORKER_CHECKIN_SECONDS",
      "removed": true,
@@ -523,6 +533,11 @@
      "kind": "string",
      "name": "CLAUDE_CODE_DEBUG_LOG_LEVEL",
      "summary": "Minimum level written to the debug log: verbose, debug (default), info, warn or error."
+    },
+    {
+     "kind": "bool",
+     "name": "CLAUDE_CODE_DIM_BEHIND_DIALOGS",
+     "summary": "0 keeps the conversation bright behind dialogs like /model in fullscreen; 1 dims it unless CLAUDE_CODE_ACCESSIBILITY is 1. Needs v2.1.346 or later."
     },
     {
      "kind": "bool",
@@ -637,6 +652,11 @@
     },
     {
      "kind": "bool",
+     "name": "CLAUDE_CODE_DISABLE_EARLY_KEY_GUARD",
+     "summary": "Set to 1 to stop a question prompt over a mod pane ignoring keypresses while you type. It has no effect in project or local settings; needs v2.1.334 or later."
+    },
+    {
+     "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS",
      "summary": "Set to 1 to strip pre-release anthropic-beta headers, their body fields and beta tool-schema fields from requests. Use when a gateway rejects them. Also removes MCP tool search."
     },
@@ -687,6 +707,11 @@
      "summary": "Set to 1 to stop Opus 4 plus Opus 4.1 being automatically remapped to the present Opus build via the Anthropic API."
     },
     {
+     "kind": "bool",
+     "name": "CLAUDE_CODE_DISABLE_LOOPED_CROSS_CERT_DROP",
+     "summary": "Set to 1 to stop Claude Code discarding system store cross-certificates that validate one another cyclically when a server's private CA relies on one. Needs v2.1.316 or later."
+    },
+    {
      "kind": "list",
      "name": "CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND",
      "summary": "Set to `1` so Claude waits for MCP task results in an interactive terminal. Automatic backgrounding still shifts calls once two minutes pass by default. Requires v2.1.304 or later."
@@ -718,6 +743,11 @@
     },
     {
      "kind": "bool",
+     "name": "CLAUDE_CODE_DISABLE_NESTED_SESSION_ID",
+     "summary": "Set to 1 in a self-hosted runner so a claude -p run inside a session reuses that session's ID plus its transcript, not its own. Needs v2.1.317 or later."
+    },
+    {
+     "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
      "summary": "Any non-empty value, even 0 or false, disables nonessential traffic: updates, telemetry, error reporting, feedback, release notes and feature-flag fetching. Unset it to allow them again."
     },
@@ -734,7 +764,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL",
-     "summary": "Set to 1 to skip auto-registering the official plugin marketplace, usually at first interactive launch. The skip is permanent. Add it manually with claude plugin marketplace add."
+     "summary": "Set to 1 to stop the official plugin marketplace registering automatically. If a session skipped it while set, unsetting will not retry; use claude plugin marketplace add for anthropics/claude-plugins-official."
     },
     {
      "kind": "bool",
@@ -960,7 +990,7 @@
     {
      "kind": "number",
      "name": "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS",
-     "summary": "Overrides the 25,000 token limit on file reads. Raise it to read larger files whole. Reads using allow_large can exceed it when context has room."
+     "summary": "Sets a custom cap on tokens returned for file reads; the standard limit starts at 25,000 tokens. Allows bigger reads, and allow_large reads can go higher when context permits."
     },
     {
      "kind": "bool",
@@ -1080,7 +1110,7 @@
     {
      "kind": "number",
      "name": "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
-     "summary": "Overrides the context window size assumed for the active model. Use when a model behind ANTHROPIC_BASE_URL has a different window than its name implies. Behaviour varies since v2.1.193."
+     "summary": "Changes the context window Claude Code expects for the current model; the effect depends on how the model ID is resolved from v2.1.193."
     },
     {
      "kind": "number",
@@ -1169,14 +1199,14 @@
      "summary": "Set `0` for the earlier painter, or `1` for the rewritten one, in the renderer that `CLAUDE_CODE_NEW_RENDERER` enables. v2.1.341 or later."
     },
     {
-     "kind": "string",
+     "kind": "bool",
      "name": "CLAUDE_CODE_NEW_RENDERER",
-     "summary": null
+     "summary": "Use 0 to stay on the previous terminal renderer during its rollout, or 1 to enable the new one. Needs v2.1.326 or later."
     },
     {
-     "kind": "string",
+     "kind": "bool",
      "name": "CLAUDE_CODE_NEW_VIRTUAL_LIST",
-     "summary": null
+     "summary": "Use 0 for the earlier conversation scrolling code in fullscreen, or 1 for the rewritten version. Needs v2.1.341 or later."
     },
     {
      "kind": "bool",
@@ -1272,7 +1302,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_PLUGIN_DIR_WATCH",
-     "summary": "Controls mod reloading on code changes: skills mods reload in multi-prompt sessions, --plugin-dir mods only in interactive terminals. Set 1 to match skills, 0 to disable; needs v2.1.287 or later."
+     "summary": "Controls mod reloading when code changes. 1 reloads --plugin-dir mods like skills-directory ones; 0 disables it everywhere; needs v2.1.287 or later."
     },
     {
      "kind": "duration",
@@ -1377,7 +1407,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_RESUME_SHOWS_CUT_OFF_CALLS",
-     "summary": "Set to 1 to retain interrupted tool calls, flagged as cut off, when a resumed turn continues; otherwise they are dropped. Needs v2.1.309 or later."
+     "summary": "Set to 1 to keep interrupted tool calls tagged as cut off when CLAUDE_CODE_RESUME_INTERRUPTED_TURN continues a turn. Without it they may be dropped; some calls can still disappear with 1."
     },
     {
      "kind": "list",
@@ -1433,6 +1463,11 @@
      "kind": "string",
      "name": "CLAUDE_CODE_SHELL_PREFIX",
      "summary": "Command prefix wrapping spawned shell commands: Bash tool calls, hooks, status line and stdio MCP startup. The wrapper gets the command as one quoted argument and must re-evaluate it."
+    },
+    {
+     "kind": "bool",
+     "name": "CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS",
+     "summary": "Set to 1 to reveal hidden characters in Claude's messages and command output using codes like <U+200B>, or 0 to hide them. Needs v2.1.326 or later."
     },
     {
      "kind": "list",
@@ -1557,7 +1592,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_SYNC_SKILLS",
-     "summary": "Set to 1 to download the skills enabled on your claude.ai account. In -p mode it also waits briefly for the skill list before the first query. Needs claude.ai sign-in."
+     "summary": "Set to 1 to download skills enabled on your claude.ai account. A first-time -p run waits up to CLAUDE_CODE_SYNC_SKILLS_WAIT_TIMEOUT_MS for the list; requires claude.ai auth, and v2.1.323 in interactive sessions."
     },
     {
      "kind": "duration",
@@ -1668,6 +1703,11 @@
      "kind": "number",
      "name": "CLAUDE_CODE_WEBFETCH_SILENCE_MS",
      "summary": "Caps how long WebFetch tolerates no incoming data before failing, such as `No data for 30s`. Defaults to `30000` from v2.1.336; `0` disables it."
+    },
+    {
+     "kind": "model",
+     "name": "CLAUDE_CODE_WEB_SEARCH_MODEL",
+     "summary": "Model for WebSearch searches and summaries in local sessions: an alias like sonnet, a full ID, or inherit for the requesting model. availableModels blocks override it; needs v2.1.349 or later."
     },
     {
      "kind": "number",
@@ -1970,7 +2010,7 @@
     {
      "kind": "bool",
      "name": "MCP_DISCOVERY_CACHE",
-     "summary": "Turns the MCP discovery cache on (1) or off (0). When on, remote servers connect on first tool call. Off by default unless rolled out to your account."
+     "summary": "Enables or disables the MCP discovery cache. 1 allows a previously used HTTP or SSE remote server to show cached status; 0 keeps it off; needs v2.1.221 or later."
     },
     {
      "kind": "duration",
@@ -2055,7 +2095,7 @@
     {
      "kind": "bool",
      "name": "OTEL_LOG_TOOL_DETAILS",
-     "summary": "Set to 1 to add tool arguments, MCP server names, raw error strings and real agent, skill and plugin names to telemetry. Off by default to protect personal data."
+     "summary": "Set to 1 to add tool arguments, MCP and workflow names and raw errors to OTEL traces/logs. 0 hides third-party plugin/skill names; project and local settings ignore it unless off."
     },
     {
      "kind": "bool",
@@ -3226,6 +3266,11 @@
      "showClearContextOnPlanAccept": {
       "scope": "Any file",
       "topic": "Interface and terminal"
+     },
+     "showNotificationPreviews": {
+      "scope": "Global config",
+      "summary": "Controls whether desktop notifications include a preview of the conversation. Turn off to hide message content from notification banners.",
+      "topic": "Global config settings"
      },
      "showThinkingSummaries": {
       "scope": "Any file",
@@ -8970,6 +9015,7 @@
        "leftArrowOpensAgents",
        "permissionExplainerEnabled",
        "prStatusFooterEnabled",
+       "showNotificationPreviews",
        "teammateDefaultModel"
       ],
       "title": "Global config settings"
