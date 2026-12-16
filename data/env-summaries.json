@@ -305,7 +305,7 @@
  },
  "CLAUDE_CODE_ARTIFACT_COMMENTS": {
   "kind": "bool",
-  "summary": "Set to 0 so the Artifact tool stops reading and answering artifact comments. Ignored when artifacts are disabled, and needs v2.1.221 or newer."
+  "summary": "Set `0` to prevent Claude Code watching an artifact for comments and the `Artifact` tool answering them. No effect when artifacts are disabled; v2.1.221 or later."
  },
  "CLAUDE_CODE_ARTIFACT_COMMENTS_AUTOREACT": {
   "kind": "bool",
@@ -461,7 +461,7 @@
  },
  "CLAUDE_CODE_DISABLE_BG_EXIT_HANDOFF": {
   "kind": "bool",
-  "summary": "Set to 1 to stop a background session's in-flight work when the supervisor stops or restarts it, instead of handing it to the next process. Needs v2.1.196+."
+  "summary": "Set `1` to end a background session's shell commands once its supervisor halts, restarts or upgrades the process. `←` and `/background` still pass work across. v2.1.196 or later."
  },
  "CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP": {
   "kind": "bool",
@@ -743,6 +743,10 @@
   "kind": "bool",
   "summary": "Set to 1 to start sessions in the experimental Code Mode. 0 keeps it off, and in managed settings can block it organisation-wide. Not honoured in every settings file."
  },
+ "CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS": {
+  "kind": "bool",
+  "summary": "Set `1` to enable MCP events. Project and local settings files ignore it. v2.1.345 or later."
+ },
  "CLAUDE_CODE_EXTRA_BODY": {
   "kind": "string",
   "summary": "JSON to blend into the top of every model request body, for provider-specific parameters. Exporting it in your shell means background sessions pick it up too."
@@ -831,6 +835,10 @@
   "kind": "number",
   "summary": "Token count where idle compaction starts. Default 200000; values under 100000 are lifted to that, and non-numbers are ignored. Disable via idleCompaction false. Needs v2.1.290+."
  },
+ "CLAUDE_CODE_IMAGE_THUMBNAILS": {
+  "kind": "bool",
+  "summary": "Set `0` to hide image thumbnails in Ghostty and Kitty fullscreen rendering, or `1` to show them. v2.1.346 or later."
+ },
  "CLAUDE_CODE_LOOP_KEEPALIVE": {
   "kind": "bool",
   "summary": "Setting this to 1 adds one more iteration to an interactive self-paced /loop if its second or later pass finishes with nothing scheduled."
@@ -862,6 +870,10 @@
  "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": {
   "kind": "number",
   "summary": "Subagent layers allowed below the main conversation. Default 3. Set 1 to stop nesting. Positive whole numbers only. Needs v2.1.217+."
+ },
+ "CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY": {
+  "kind": "number",
+  "summary": "Caps how many tool calls from a single Claude reply run simultaneously. If unset, no limit applies. v2.1.348 or later."
  },
  "CLAUDE_CODE_MAX_TURNS": {
   "kind": "number",
@@ -902,6 +914,10 @@
  "CLAUDE_CODE_NEW_INIT": {
   "kind": "bool",
   "summary": "Set to 1 and /init uses an interactive setup flow. It asks which files to create, such as CLAUDE.md, skills and hooks, then explores and writes them."
+ },
+ "CLAUDE_CODE_NEW_PAINTER": {
+  "kind": "bool",
+  "summary": "Set `0` for the earlier painter, or `1` for the rewritten one, in the renderer that `CLAUDE_CODE_NEW_RENDERER` enables. v2.1.341 or later."
  },
  "CLAUDE_CODE_NONBLOCKING_STDOUT": {
   "kind": "bool",
@@ -1035,6 +1051,10 @@
   "kind": "string",
   "summary": "Set automatically in cloud sessions to the current session's ID, useful for building a link back to the transcript."
  },
+ "CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP": {
+  "kind": "bool",
+  "summary": "Set `1` so `claude -p` rebuilds `~/.claude.json` from a backup when damaged and keeps going. Edits after the backup are lost; settings `env` ignores it. v2.1.348 or later."
+ },
  "CLAUDE_CODE_RESTRICTED": {
   "kind": "bool",
   "summary": "Set to 1 to start in restricted mode, the same as --restricted. Ignored when placed in a settings env block."
@@ -1049,7 +1069,7 @@
  },
  "CLAUDE_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS": {
   "kind": "duration",
-  "summary": "The oldest last transcript message, in milliseconds, that still lets an interrupted turn resume itself. Unset or 0 means no limit; negative or invalid values fall back to one hour."
+  "summary": "Maximum age in milliseconds for the last transcript message that `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` accepts. Unset or `0`: unlimited, except six hours after an API error; negative or non-numeric: one hour."
  },
  "CLAUDE_CODE_RESUME_PROMPT": {
   "kind": "string",
@@ -1137,7 +1157,7 @@
  },
  "CLAUDE_CODE_SKIP_FOUNDRY_AUTH": {
   "kind": "bool",
-  "summary": "Skips Azure authentication for Microsoft Foundry when a proxy or gateway injects its own Authorization header, which Claude Code leaves intact. Ignored if a Foundry key or token is set."
+  "summary": "Skips Azure authentication on Microsoft Foundry when a proxy injects its own `Authorization` header, keeping the one you supply. Ignored if a Foundry key or token is set."
  },
  "CLAUDE_CODE_SKIP_MANTLE_AUTH": {
   "kind": "bool",
@@ -1321,7 +1341,7 @@
  },
  "CLAUDE_ENABLE_BYTE_WATCHDOG": {
   "kind": "bool",
-  "summary": "Set to 1 to force on the byte-level streaming idle watchdog, or 0 to force it off, which also drops the first-byte deadline. Unset, it's on for most connections."
+  "summary": "Force the byte-level streaming watchdog on with `1` or off with `0`; `0` also disables the first-byte deadline. Unset, it runs for Anthropic API, AWS and gateway streams."
  },
  "CLAUDE_ENABLE_BYTE_WATCHDOG_BEDROCK": {
   "kind": "bool",
@@ -1329,11 +1349,15 @@
  },
  "CLAUDE_ENABLE_STREAM_WATCHDOG": {
   "kind": "bool",
-  "summary": "Set to 0 to force off the event-level streaming idle watchdog, or 1 to force it on. Unset, it's on for all providers."
+  "summary": "Force the event-level streaming watchdog off with `0` or on with `1`; unset, it is on for every provider. The timeout comes from `CLAUDE_STREAM_IDLE_TIMEOUT_MS`."
  },
  "CLAUDE_ENV_FILE": {
   "kind": "path",
   "summary": "Path to a shell script run before every Bash command in the same shell, so its exports persist, such as virtualenv activation. Hooks can also fill it in."
+ },
+ "CLAUDE_GATEWAY_KEY_EXCHANGES": {
+  "kind": "list",
+  "summary": "On a host running the Claude apps gateway, colon-separated TLS key exchanges it offers outbound, most preferred first. An unknown name blocks startup; a server accepting none refuses."
  },
  "CLAUDE_JOB_DIR": {
   "kind": "path",
@@ -1381,7 +1405,7 @@
  },
  "DISABLE_DOCTOR_COMMAND": {
   "kind": "bool",
-  "summary": "Set to 1 to hide the /doctor setup checkup skill and its /checkup alias, mostly for managed deployments. The claude doctor terminal command still works."
+  "summary": "Set `1` to hide the `/doctor` setup skill plus its `/checkup` alias from sessions in managed deployments. `claude doctor` at the terminal still works."
  },
  "DISABLE_ERROR_REPORTING": {
   "kind": "bool",
@@ -1537,7 +1561,7 @@
  },
  "MCP_DISCOVERY_CACHE_TTL_S": {
   "kind": "duration",
-  "summary": "Seconds a discovery-cache entry is used without refreshing. Default 900. Older entries are used but refreshed in the background. Capped at the max-stale value."
+  "summary": "Seconds an entry is used without refreshing (default 900). Older entries are still used but refreshed in the background; past `MCP_DISCOVERY_CACHE_MAX_STALE_S` (4 hours) they are discarded, capping it."
  },
  "MCP_OAUTH_CALLBACK_PORT": {
   "kind": "number",

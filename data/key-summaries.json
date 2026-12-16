@@ -2,6 +2,9 @@
  "allowClaudeInChromeWithManagedMcp": {
   "summary": "Allows the Claude in Chrome server to run together with a deployed managed-mcp.json."
  },
+ "allowNestedModelAccessUnderForceLogin": {
+  "summary": "Permits the --nested-model-access flag when a self-hosted runner host is locked down by login restrictions."
+ },
  "allowedAdminConsoleOrgUUIDs": {
   "summary": "Specifies which Enterprise Admin Console organisations a machine will accept settings from, identified by their UUIDs."
  },
@@ -315,7 +318,7 @@
   "summary": "Mark typos in the prompt box with a spell checker you install."
  },
  "sshHostCommands": {
-  "summary": "Include SSH connections in the Desktop environment selector when the host is from a command."
+  "summary": "Adds SSH connections to Desktop's environment selector, each host supplied by a command."
  },
  "strictPluginOnlyCustomization.agents": {
   "summary": "Stop agents coming from user or project sources."
@@ -363,7 +366,7 @@
   "summary": "Allow background sessions to modify the working copy with no worktree."
  },
  "worktree.location": {
-  "summary": "Pick the remote machine location where Desktop SSH sessions put their worktrees."
+  "summary": "Sets the remote directory where Desktop SSH sessions put their worktrees."
  },
  "worktree.sparsePaths": {
   "summary": "In each worktree, check out just the directories you need."
