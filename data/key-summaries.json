@@ -2,6 +2,9 @@
  "allowClaudeInChromeWithManagedMcp": {
   "summary": "Allows the Claude in Chrome server to run together with a deployed managed-mcp.json."
  },
+ "allowMobileSimulatorToolsOutsideSandbox": {
+  "summary": "Permits Claude to operate the desktop iOS Simulator pane when managed settings demand the sandbox."
+ },
  "allowNestedModelAccessUnderForceLogin": {
   "summary": "Permits the --nested-model-access flag when a self-hosted runner host is locked down by login restrictions."
  },
@@ -99,7 +102,7 @@
   "summary": "Requires signing in to claude.ai for Anthropic's API, or through an Enterprise Admin Console account, and blocks other login methods when on."
  },
  "feedbackDrafts": {
-  "summary": "Controls whether Claude queues feedback drafts for your review."
+  "summary": "This entry goes away on December 7, 2026, along with feedback that Claude drafted."
  },
  "gatewayInternalNetworks": {
   "summary": "Allows /login to reach a cloud gateway on public IPv4 addresses your organisation uses internally."

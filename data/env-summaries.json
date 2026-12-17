@@ -325,7 +325,7 @@
  },
  "CLAUDE_CODE_ATTRIBUTION_PROJECT": {
   "kind": "string",
-  "summary": "Reports usage under the named claude.ai Project via UUID or ID from the launch environment, overriding attributionProject and the organisation default under the same conditions. Needs v2.1.305 or later."
+  "summary": "Names the claude.ai Project that receives your usage, as a UUID or ID. Set it at launch; it beats `/project`, `attributionProject` and the organisation default."
  },
  "CLAUDE_CODE_AUTOMOUNT_ROOTS": {
   "kind": "list",
@@ -835,6 +835,10 @@
   "kind": "number",
   "summary": "Minutes background work may hold an active goal before Claude is asked to check on it. Default 30, 0 turns it off, maximum 10080. Needs v2.1.234+."
  },
+ "CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS": {
+  "kind": "list",
+  "summary": "Extra hosts, each `host` or `host:port`, that Claude Code permits in the Google Cloud credentials file. Add only your company's token service."
+ },
  "CLAUDE_CODE_GZIP_REQUEST_BODIES": {
   "kind": "bool",
   "summary": "Set to 0 to stop gzip compression of API, telemetry and artifact request bodies to api.anthropic.com. Use it if a TLS-inspecting proxy mishandles compressed requests."
@@ -919,6 +923,10 @@
   "kind": "duration",
   "summary": "Milliseconds a non-interactive session's first turn pauses for MCP servers still connecting. 0 skips the pause for most, though some servers keep their own. Needs v2.1.274+."
  },
+ "CLAUDE_CODE_MCP_TOOL_DISCOVERY": {
+  "kind": "bool",
+  "summary": "Set to `1`: most MCP servers get `_meta` keys `com.anthropic/tool-search` and `com.anthropic/code-mode` if tool search is on or Code Mode is active. `0` omits them; project/local settings ignore it."
+ },
  "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT": {
   "kind": "duration",
   "summary": "Aborts an MCP tool call that shows no response or progress for this many milliseconds. Defaults are 5 minutes for network servers and 30 minutes for stdio. Zero disables it."
@@ -973,7 +981,7 @@
  },
  "CLAUDE_CODE_OAUTH_TOKEN": {
   "kind": "string",
-  "summary": "claude.ai access token for SDK and automated use, as an alternative to /login. It beats keychain credentials. Generate one with `claude setup-token`."
+  "summary": "claude.ai OAuth access token, used instead of `/login` in SDKs and scripts. It overrides keychain credentials and, unless `/login` runs, lasts the whole session."
  },
  "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE": {
   "kind": "bool",
@@ -1065,7 +1073,7 @@
  },
  "CLAUDE_CODE_PROPAGATE_TRACEPARENT": {
   "kind": "bool",
-  "summary": "Set to 1 to pass W3C trace context (traceparent) on model and HTTP MCP requests and to subprocesses when ANTHROPIC_BASE_URL points at a custom proxy."
+  "summary": "Set to `1` so trace context propagates when `ANTHROPIC_BASE_URL` targets a custom proxy. Tracing adds `traceparent` to model, subagent, MCP `http` and `sse` requests, and `TRACEPARENT` to some local commands."
  },
  "CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST": {
   "kind": "bool",
@@ -1265,7 +1273,7 @@
  },
  "CLAUDE_CODE_SYNC_SKILLS_WAIT_TIMEOUT_MS": {
   "kind": "duration",
-  "summary": "How long, in milliseconds, the first query waits for the initial skill list when CLAUDE_CODE_SYNC_SKILLS is set. Default 5000."
+  "summary": "Milliseconds to wait for the skill list described by `CLAUDE_CODE_SYNC_SKILLS` (default: 5000). Past that, the first query uses whichever skills arrived."
  },
  "CLAUDE_CODE_SYNTAX_HIGHLIGHT": {
   "kind": "bool",
