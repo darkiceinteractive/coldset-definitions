@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-17T19:46:44Z",
+ "generated": "2026-12-18T19:47:54Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -719,7 +719,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK",
-     "summary": "Set to 1 so Bedrock and Google Cloud Agent Platform fail at once, rather than drop to an older model, when model access is lost mid-session. Needs v2.1.285+."
+     "summary": "A value of 1 stops switching models when your provider rejects the session's model. Amazon Bedrock, plus Google Cloud's Agent Platform, startup checks still fall back; requires v2.1.285 or later."
     },
     {
      "kind": "bool",
