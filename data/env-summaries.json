@@ -21,7 +21,7 @@
  },
  "ANTHROPIC_BASE_URL": {
   "kind": "url",
-  "summary": "Overrides the API endpoint so requests go through a proxy or gateway. From v2.1.196, Remote Control is disabled when the host is not api.anthropic.com."
+  "summary": "Overrides the API endpoint so requests go via a proxy or gateway. Remote Control turns off when this targets a host other than api.anthropic.com."
  },
  "ANTHROPIC_BEDROCK_BASE_URL": {
   "kind": "url",
@@ -145,7 +145,7 @@
  },
  "ANTHROPIC_FOUNDRY_AUTH_TOKEN": {
   "kind": "string",
-  "summary": "Bearer token for Microsoft Foundry, such as a Microsoft Entra access token. Beats the API key and the Azure default credential chain. Needs v2.1.203+."
+  "summary": "Microsoft Foundry authentication token, for instance Microsoft Entra access tokens. Sent in the Authorization: Bearer header; it takes precedence over ANTHROPIC_FOUNDRY_API_KEY and the default credential chain for Azure."
  },
  "ANTHROPIC_FOUNDRY_BASE_URL": {
   "kind": "url",
@@ -277,7 +277,7 @@
  },
  "CLAUDE_BYTE_STREAM_IDLE_TIMEOUT_MS": {
   "kind": "duration",
-  "summary": "Timeout for the byte-level streaming idle watchdog, in milliseconds. When set, it beats CLAUDE_STREAM_IDLE_TIMEOUT_MS for that watchdog. Clamped between 10 seconds and 30 minutes. Needs v2.1.210+."
+  "summary": "Byte-level streaming idle watchdog timeout in milliseconds. It supersedes CLAUDE_STREAM_IDLE_TIMEOUT_MS for that watchdog and is limited to 10 seconds at minimum and 30 minutes at maximum."
  },
  "CLAUDE_CLIENT_PRESENCE_FILE": {
   "kind": "path",
@@ -353,7 +353,7 @@
  },
  "CLAUDE_CODE_AUTO_MODE_SERVER": {
   "kind": "bool",
-  "summary": "Decides whether the server reviews auto mode actions; 0 stops the asking. Needs v2.1.271 or later, and v2.1.281 for direct Anthropic API connections."
+  "summary": "Controls whether Claude Code requests server review of auto mode actions; use 0 to disable this. Requires v2.1.271 or later; direct Anthropic API needs v2.1.281 or later."
  },
  "CLAUDE_CODE_AWS_CHAIN_RESOLVE_TIMEOUT_MS": {
   "kind": "duration",
@@ -733,7 +733,7 @@
  },
  "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": {
   "kind": "bool",
-  "summary": "false turns off prompt suggestions, the greyed predictions in the prompt. true stops the pause near usage limits applying until you hit the limit. Beats promptSuggestionEnabled. Needs v2.1.238+."
+  "summary": "Set false to disable prompt suggestions, the greyed-out predictions shown in your prompt input. Overrides promptSuggestionEnabled; true stops the usage-limit pause until you hit the limit."
  },
  "CLAUDE_CODE_ENABLE_SHARE_BUNDLE": {
   "kind": "bool",
@@ -877,7 +877,7 @@
  },
  "CLAUDE_CODE_MAX_CONTEXT_TOKENS": {
   "kind": "number",
-  "summary": "Changes the context window Claude Code expects for the current model; the effect depends on how the model ID is resolved from v2.1.193."
+  "summary": "Sets a different context window for the current model; effect depends on how the model ID resolves. See the guide to correct the window for gateway or custom model IDs."
  },
  "CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH": {
   "kind": "number",
@@ -1144,8 +1144,8 @@
   "summary": "Mouse wheel scroll multiplier for fullscreen rendering. Accepts positive values up to 20, including fractions such as 0.5. Ignored in the JetBrains terminal."
  },
  "CLAUDE_CODE_SEND_FEEDBACK": {
-  "kind": "bool",
-  "summary": "0 switches Claude-drafted feedback off for the session; 1 switches it on only if your account already has access. It cannot grant access."
+  "kind": "string",
+  "summary": "This variable and the Claude-drafted feedback it governed ended on December 7, 2026."
  },
  "CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS": {
   "kind": "duration",
@@ -1185,7 +1185,7 @@
  },
  "CLAUDE_CODE_SKIP_AWS_CRED_CACHE": {
   "kind": "bool",
-  "summary": "Set to 1 to stop caching credentials from the AWS default provider chain, so every API request resolves them again. SSO profiles then ask IAM Identity Center each time."
+  "summary": "Set to 1 to disable the in-process cache for AWS default provider chain credentials; Claude Code then resolves that chain for each API call."
  },
  "CLAUDE_CODE_SKIP_BEDROCK_AUTH": {
   "kind": "bool",
@@ -1649,7 +1649,7 @@
  },
  "OTEL_LOG_ASSISTANT_RESPONSES": {
   "kind": "bool",
-  "summary": "Set to 1 to include the model's reply text in assistant_response log events. Unset follows OTEL_LOG_USER_PROMPTS. Set 0 to keep replies redacted. Ignored in project settings."
+  "summary": "Set to 1 so assistant_response OpenTelemetry log events carry the model's reply text. Unset uses OTEL_LOG_USER_PROMPTS; 0 keeps responses redacted even if that variable is on."
  },
  "OTEL_LOG_MANAGED_SETTINGS": {
   "kind": "bool",
@@ -1677,7 +1677,7 @@
  },
  "OTEL_METRICS_INCLUDE_ENTRYPOINT": {
   "kind": "bool",
-  "summary": "Set to true to add the session entrypoint to metric and event attributes. Excluded by default."
+  "summary": "Set true to add the session entrypoint to metric and event attributes; excluded by default."
  },
  "OTEL_METRICS_INCLUDE_REPOSITORY": {
   "kind": "bool",
@@ -1685,7 +1685,7 @@
  },
  "OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES": {
   "kind": "bool",
-  "summary": "Claude Code attaches OTEL_RESOURCE_ATTRIBUTES keys to metric datapoint labels. Set to false to leave them off. Included by default."
+  "summary": "Claude Code puts OTEL_RESOURCE_ATTRIBUTES entries on metric datapoint labels. Set false to omit them; included by default."
  },
  "OTEL_METRICS_INCLUDE_SESSION_ID": {
   "kind": "bool",

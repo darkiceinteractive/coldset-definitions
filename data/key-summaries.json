@@ -318,7 +318,7 @@
   "summary": "Controls whether desktop notifications include a preview of the conversation. Turn off to hide message content from notification banners."
  },
  "skipAutoPermissionPrompt": {
-  "summary": "Skip the initial notice when you enter auto mode yourself instead of through the built-in default."
+  "summary": "No effect from v2.1.353 onwards."
  },
  "spellcheck": {
   "summary": "Mark typos in the prompt box with a spell checker you install."
