@@ -90,7 +90,7 @@
   "summary": "Controls access to skills supplied by MCP servers that are not connectors, applying across the whole organisation."
  },
  "disableRemotePreviewScripts": {
-  "summary": "Disables scripts in HTML pages opened through SSH or WSL in the desktop app."
+  "summary": "Prevents HTML scripts from running when developers view files through SSH or WSL sessions in the desktop app."
  },
  "disableWindowsBashCommandSplit": {
   "summary": "Stops Claude Code on Windows from breaking a lengthy Bash command into several arguments."

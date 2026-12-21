@@ -547,6 +547,10 @@
   "kind": "bool",
   "summary": "Set to 1 to stop inspecting bash -c style inline scripts for critical-path removals. Variable and parameter target checks still run. Set in the launching environment. Needs v2.1.288+."
  },
+ "CLAUDE_CODE_DISABLE_IN_PROCESS_SHELL_READS": {
+  "kind": "bool",
+  "summary": "Set to 1 so Windows read-only Bash commands execute via Git Bash, not inside Claude Code. Needs v2.1.333 or later."
+ },
  "CLAUDE_CODE_DISABLE_LEGACY_MODEL_REMAP": {
   "kind": "bool",
   "summary": "Set to 1 to stop Opus 4 plus Opus 4.1 being automatically remapped to the present Opus build via the Anthropic API."
@@ -715,6 +719,10 @@
   "kind": "bool",
   "summary": "1 starts CLI sessions with Chrome integration on, 0 with it off. Beats claudeInChromeDefaultEnabled. The --chrome and --no-chrome flags win. A 1 in project settings is ignored."
  },
+ "CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR": {
+  "kind": "bool",
+  "summary": "Set 1 in shell, user or managed settings to keep the retired advisor working after it is disabled; project and local settings ignore this. Needs v2.1.353 or later."
+ },
  "CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL": {
   "kind": "bool",
   "summary": "Set to 1 to send survey ratings as OTEL events to your own collector when Anthropic-bound traffic is blocked. Nothing goes to Anthropic. Only applies when opt-outs are set."
@@ -873,7 +881,7 @@
  },
  "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": {
   "kind": "number",
-  "summary": "Caps how many subagents can run at once in a session before the Agent tool declines to start another. Default is at least 20; values that aren't positive whole digits are ignored."
+  "summary": "Limits how many subagents run at once before the Agent tool won't start another; default is 64, or 32 on machines with 4 GB or less. Needs v2.1.217 or later."
  },
  "CLAUDE_CODE_MAX_CONTEXT_TOKENS": {
   "kind": "number",
@@ -1125,7 +1133,7 @@
  },
  "CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS": {
   "kind": "duration",
-  "summary": "Cap, in milliseconds, on how long each API request waits out 429 and 529 errors under the retry watchdog. Unset means no limit."
+  "summary": "Caps, in milliseconds, how long each API call waits out capacity errors 429 and 529 when CLAUDE_CODE_RETRY_WATCHDOG is set; the next such error ends it. Needs v2.1.295 or later."
  },
  "CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS": {
   "kind": "duration",
@@ -1581,7 +1589,7 @@
  },
  "MAX_THINKING_TOKENS": {
   "kind": "number",
-  "summary": "A set extended-thinking budget, held just below max output tokens and at least 1,024. Adaptive models disregard the figure. Zero turns thinking off where that is allowed."
+  "summary": "Token ceiling for extended thinking on models without adaptive reasoning. Claude Code clamps it between 1,024 and one below the max output tokens; 0 disables thinking where the API allows."
  },
  "MCP_CLIENT_SECRET": {
   "kind": "string",
@@ -1617,7 +1625,7 @@
  },
  "MCP_PROTOCOL_NEGOTIATION": {
   "kind": "string",
-  "summary": "On the v2 MCP client only, controls probing for protocol revision 2026-07-28. Use legacy to keep the earlier handshake, or auto to probe supporting servers."
+  "summary": "On the v2 MCP runtime outside compatibility mode, enables probing servers for revision 2026-07-28. Use legacy to disable probing, auto to probe only supporting server types; unset probes most."
  },
  "MCP_REMOTE_SERVER_CONNECTION_BATCH_SIZE": {
   "kind": "number",
@@ -1625,7 +1633,7 @@
  },
  "MCP_SDK_GENERATION": {
   "kind": "string",
-  "summary": "Pins the MCP client runtime to v1 (TypeScript SDK 1.x) or v2 (SDK 2.0). Unset uses v2. Unrecognised values are ignored with a debug warning."
+  "summary": "Set v1 to hold all MCP servers on the older handshake, with no MCP tasks and weaker OAuth sign-in checks. Claude Code reads this once per process."
  },
  "MCP_SERVER_CONNECTION_BATCH_SIZE": {
   "kind": "number",

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-19T19:09:10Z",
+ "generated": "2026-12-21T22:39:35Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -703,6 +703,11 @@
     },
     {
      "kind": "bool",
+     "name": "CLAUDE_CODE_DISABLE_IN_PROCESS_SHELL_READS",
+     "summary": "Set to 1 so Windows read-only Bash commands execute via Git Bash, not inside Claude Code. Needs v2.1.333 or later."
+    },
+    {
+     "kind": "bool",
      "name": "CLAUDE_CODE_DISABLE_LEGACY_MODEL_REMAP",
      "summary": "Set to 1 to stop Opus 4 plus Opus 4.1 being automatically remapped to the present Opus build via the Anthropic API."
     },
@@ -913,9 +918,9 @@
     },
     {
      "deprecated": true,
-     "kind": "string",
+     "kind": "bool",
      "name": "CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR",
-     "summary": null
+     "summary": "Set 1 in shell, user or managed settings to keep the retired advisor working after it is disabled; project and local settings ignore this. Needs v2.1.353 or later."
     },
     {
      "kind": "bool",
@@ -1116,7 +1121,7 @@
     {
      "kind": "number",
      "name": "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS",
-     "summary": "Caps how many subagents can run at once in a session before the Agent tool declines to start another. Default is at least 20; values that aren't positive whole digits are ignored."
+     "summary": "Limits how many subagents run at once before the Agent tool won't start another; default is 64, or 32 on machines with 4 GB or less. Needs v2.1.217 or later."
     },
     {
      "kind": "number",
@@ -1433,7 +1438,7 @@
     {
      "kind": "duration",
      "name": "CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS",
-     "summary": "Cap, in milliseconds, on how long each API request waits out 429 and 529 errors under the retry watchdog. Unset means no limit."
+     "summary": "Caps, in milliseconds, how long each API call waits out capacity errors 429 and 529 when CLAUDE_CODE_RETRY_WATCHDOG is set; the next such error ends it. Needs v2.1.295 or later."
     },
     {
      "kind": "duration",
@@ -2007,7 +2012,7 @@
     {
      "kind": "number",
      "name": "MAX_THINKING_TOKENS",
-     "summary": "A set extended-thinking budget, held just below max output tokens and at least 1,024. Adaptive models disregard the figure. Zero turns thinking off where that is allowed."
+     "summary": "Token ceiling for extended thinking on models without adaptive reasoning. Claude Code clamps it between 1,024 and one below the max output tokens; 0 disables thinking where the API allows."
     },
     {
      "kind": "string",
@@ -2052,7 +2057,7 @@
     {
      "kind": "string",
      "name": "MCP_PROTOCOL_NEGOTIATION",
-     "summary": "On the v2 MCP client only, controls probing for protocol revision 2026-07-28. Use legacy to keep the earlier handshake, or auto to probe supporting servers."
+     "summary": "On the v2 MCP runtime outside compatibility mode, enables probing servers for revision 2026-07-28. Use legacy to disable probing, auto to probe only supporting server types; unset probes most."
     },
     {
      "kind": "number",
@@ -2062,7 +2067,7 @@
     {
      "kind": "string",
      "name": "MCP_SDK_GENERATION",
-     "summary": "Pins the MCP client runtime to v1 (TypeScript SDK 1.x) or v2 (SDK 2.0). Unset uses v2. Unrecognised values are ignored with a debug warning."
+     "summary": "Set v1 to hold all MCP servers on the older handshake, with no MCP tasks and weaker OAuth sign-in checks. Claude Code reads this once per process."
     },
     {
      "kind": "number",
@@ -2242,6 +2247,16 @@
     },
     {
      "kind": "string",
+     "name": "VERTEX_REGION_CLAUDE_5_6_OPUS",
+     "summary": null
+    },
+    {
+     "kind": "string",
+     "name": "VERTEX_REGION_CLAUDE_5_6_SONNET",
+     "summary": null
+    },
+    {
+     "kind": "string",
      "name": "VERTEX_REGION_CLAUDE_5_OPUS",
      "summary": "Chooses a different region for Claude Opus 5 on Google Cloud's Agent Platform."
     },
@@ -2329,16 +2344,17 @@
      "claude-opus-4-7",
      "claude-opus-4-8",
      "claude-opus-5-5",
+     "claude-opus-5-6",
      "claude-sonnet-4-5",
      "claude-sonnet-4-5-20250929",
      "claude-sonnet-4-6",
-     "claude-sonnet-5-5"
+     "claude-sonnet-5-6"
     ],
     "latest": {
      "fable": "claude-fable-5-2",
      "haiku": "claude-haiku-5-5",
-     "opus": "claude-opus-5-5",
-     "sonnet": "claude-sonnet-5-5"
+     "opus": "claude-opus-5-6",
+     "sonnet": "claude-sonnet-5-6"
     }
    },
    "name": "Claude Code",
@@ -2684,7 +2700,7 @@
      },
      "disableRemotePreviewScripts": {
       "scope": "Managed",
-      "summary": "Disables scripts in HTML pages opened through SSH or WSL in the desktop app.",
+      "summary": "Prevents HTML scripts from running when developers view files through SSH or WSL sessions in the desktop app.",
       "topic": "Remote, desktop, and notifications"
      },
      "disableSideloadFlags": {
