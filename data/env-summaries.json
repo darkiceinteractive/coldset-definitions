@@ -259,6 +259,10 @@
   "kind": "bool",
   "summary": "Set to 1 to force automatic backgrounding of long agent tasks, moving a subagent to the background after about two minutes. Also backgrounds long MCP calls in non-interactive mode (v2.1.212+)."
  },
+ "CLAUDE_AX_ANNOUNCEMENT_HOLD_MS": {
+  "kind": "duration",
+  "summary": "Sets how long, in milliseconds, a screen reader pauses updating after plan approval; default 1000, capped at 10000, and ignored in project or local settings. Needs v2.1.288+."
+ },
  "CLAUDE_AX_PREPARK_MS": {
   "kind": "duration",
   "summary": "Screen reader mode only. Milliseconds to wait before writing a new or changed line. Default 0 (50 before v2.1.287), capped at 5000. Needs v2.1.233+."
@@ -516,8 +520,8 @@
   "summary": "Set to 1 to strip pre-release anthropic-beta headers, their body fields and beta tool-schema fields from requests. Use when a gateway rejects them. Also removes MCP tool search."
  },
  "CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS": {
-  "kind": "bool",
-  "summary": "Set to 1 to turn off the bundled Explore and Plan subagents; plan mode then reads files itself. Your own agents with those names remain. Requires v2.1.198+."
+  "kind": "list",
+  "summary": "Set to 1 to turn off built-in Plan and Explore subagents; use CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS to remove all built-in subagent types. Requires v2.1.198 or later."
  },
  "CLAUDE_CODE_DISABLE_FAST_MODE": {
   "kind": "bool",
@@ -703,6 +707,10 @@
   "kind": "bool",
   "summary": "Set to 1 to add session_state_changed messages carrying session state to the message stream. Needs the Agent SDK, or --print with stream-json output and --verbose."
  },
+ "CLAUDE_CODE_EMIT_STARTUP_TIMING": {
+  "kind": "bool",
+  "summary": "Set to 1 to emit a startup_timing object on the first init message, giving startup duration for each phase. Requires Agent SDK or --print with --output-format stream-json and --verbose; v2.1.274+."
+ },
  "CLAUDE_CODE_ENABLE_AUTO_MODE": {
   "kind": "bool",
   "summary": "Retained for older setups and has no effect, since auto mode is now on for every provider. v2.1.158 to v2.1.206 needed it set to 1."
@@ -733,7 +741,7 @@
  },
  "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": {
   "kind": "bool",
-  "summary": "Set to 1 to fill the /model picker from the gateway's /v1/models endpoint when ANTHROPIC_BASE_URL points at a compatible gateway. Off by default. availableModels still filters results."
+  "summary": "Set to 1 to fill /model from a gateway's /v1/models endpoint when ANTHROPIC_BASE_URL points at one; off by default. The session's availableModels allowlist still filters results."
  },
  "CLAUDE_CODE_ENABLE_OPUS_4_7_FAST_MODE": {
   "kind": "bool",
@@ -781,7 +789,7 @@
  },
  "CLAUDE_CODE_EXTRA_BODY": {
   "kind": "string",
-  "summary": "JSON to blend into the top of every model request body, for provider-specific parameters. Exporting it in your shell means background sessions pick it up too."
+  "summary": "JSON object added at the root of model request bodies, except some non conversation requests such as /model checks. Useful for provider specific parameters Claude Code doesn't expose."
  },
  "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS": {
   "kind": "number",

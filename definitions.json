@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-21T22:39:35Z",
+ "generated": "2026-12-22T20:52:52Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -339,6 +339,11 @@
     },
     {
      "kind": "duration",
+     "name": "CLAUDE_AX_ANNOUNCEMENT_HOLD_MS",
+     "summary": "Sets how long, in milliseconds, a screen reader pauses updating after plan approval; default 1000, capped at 10000, and ignored in project or local settings. Needs v2.1.288+."
+    },
+    {
+     "kind": "duration",
      "name": "CLAUDE_AX_PREPARK_MS",
      "summary": "Screen reader mode only. Milliseconds to wait before writing a new or changed line. Default 0 (50 before v2.1.287), capped at 5000. Needs v2.1.233+."
     },
@@ -661,9 +666,9 @@
      "summary": "Set to 1 to strip pre-release anthropic-beta headers, their body fields and beta tool-schema fields from requests. Use when a gateway rejects them. Also removes MCP tool search."
     },
     {
-     "kind": "bool",
+     "kind": "list",
      "name": "CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS",
-     "summary": "Set to 1 to turn off the bundled Explore and Plan subagents; plan mode then reads files itself. Your own agents with those names remain. Requires v2.1.198+.",
+     "summary": "Set to 1 to turn off built-in Plan and Explore subagents; use CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS to remove all built-in subagent types. Requires v2.1.198 or later.",
      "superseded_by": "CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS"
     },
     {
@@ -898,6 +903,11 @@
     },
     {
      "kind": "bool",
+     "name": "CLAUDE_CODE_EMIT_STARTUP_TIMING",
+     "summary": "Set to 1 to emit a startup_timing object on the first init message, giving startup duration for each phase. Requires Agent SDK or --print with --output-format stream-json and --verbose; v2.1.274+."
+    },
+    {
+     "kind": "bool",
      "name": "CLAUDE_CODE_ENABLE_AUTO_MODE",
      "summary": "Retained for older setups and has no effect, since auto mode is now on for every provider. v2.1.158 to v2.1.206 needed it set to 1."
     },
@@ -935,7 +945,7 @@
     {
      "kind": "bool",
      "name": "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
-     "summary": "Set to 1 to fill the /model picker from the gateway's /v1/models endpoint when ANTHROPIC_BASE_URL points at a compatible gateway. Off by default. availableModels still filters results."
+     "summary": "Set to 1 to fill /model from a gateway's /v1/models endpoint when ANTHROPIC_BASE_URL points at one; off by default. The session's availableModels allowlist still filters results."
     },
     {
      "kind": "bool",
@@ -996,7 +1006,7 @@
     {
      "kind": "string",
      "name": "CLAUDE_CODE_EXTRA_BODY",
-     "summary": "JSON to blend into the top of every model request body, for provider-specific parameters. Exporting it in your shell means background sessions pick it up too."
+     "summary": "JSON object added at the root of model request bodies, except some non conversation requests such as /model checks. Useful for provider specific parameters Claude Code doesn't expose."
     },
     {
      "kind": "number",
@@ -3209,6 +3219,11 @@
      "sandbox.filesystem.allowWrite": {
       "scope": "Any file",
       "summary": "Specify additional paths where sandboxed commands may write.",
+      "topic": "Sandbox settings"
+     },
+     "sandbox.filesystem.ask": {
+      "scope": "Any file",
+      "summary": "List of paths that require your approval before sandboxed commands can access them.",
       "topic": "Sandbox settings"
      },
      "sandbox.filesystem.denyRead": {
@@ -8785,6 +8800,7 @@
        "sandbox.filesystem.allowManagedReadPathsOnly",
        "sandbox.filesystem.allowRead",
        "sandbox.filesystem.allowWrite",
+       "sandbox.filesystem.ask",
        "sandbox.filesystem.denyRead",
        "sandbox.filesystem.denyWrite",
        "sandbox.filesystem.disabled",

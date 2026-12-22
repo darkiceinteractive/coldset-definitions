@@ -260,6 +260,9 @@
  "sandbox.filesystem.allowWrite": {
   "summary": "Specify additional paths where sandboxed commands may write."
  },
+ "sandbox.filesystem.ask": {
+  "summary": "List of paths that require your approval before sandboxed commands can access them."
+ },
  "sandbox.filesystem.denyRead": {
   "summary": "Prevent sandboxed commands from reading particular paths."
  },
