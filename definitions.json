@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-22T20:52:52Z",
+ "generated": "2026-12-23T20:44:36Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -2258,12 +2258,12 @@
     {
      "kind": "string",
      "name": "VERTEX_REGION_CLAUDE_5_6_OPUS",
-     "summary": null
+     "summary": "Sets which region Claude Opus 5.6 uses on Google's Agent Platform. Falls back to VERTEX_REGION_CLAUDE_5_5_OPUS, unless that one is global and CLOUD_ML_REGION is set."
     },
     {
      "kind": "string",
      "name": "VERTEX_REGION_CLAUDE_5_6_SONNET",
-     "summary": null
+     "summary": "Picks the region used for Claude Sonnet 5.6 on Google Cloud's Agent Platform. If left empty, VERTEX_REGION_CLAUDE_5_5_SONNET is used instead, or CLOUD_ML_REGION when it is global."
     },
     {
      "kind": "string",

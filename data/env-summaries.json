@@ -1783,6 +1783,14 @@
   "kind": "string",
   "summary": "Region override for Claude Sonnet 5.5 on Google Cloud's Agent Platform."
  },
+ "VERTEX_REGION_CLAUDE_5_6_OPUS": {
+  "kind": "string",
+  "summary": "Sets which region Claude Opus 5.6 uses on Google's Agent Platform. Falls back to VERTEX_REGION_CLAUDE_5_5_OPUS, unless that one is global and CLOUD_ML_REGION is set."
+ },
+ "VERTEX_REGION_CLAUDE_5_6_SONNET": {
+  "kind": "string",
+  "summary": "Picks the region used for Claude Sonnet 5.6 on Google Cloud's Agent Platform. If left empty, VERTEX_REGION_CLAUDE_5_5_SONNET is used instead, or CLOUD_ML_REGION when it is global."
+ },
  "VERTEX_REGION_CLAUDE_5_OPUS": {
   "kind": "string",
   "summary": "Chooses a different region for Claude Opus 5 on Google Cloud's Agent Platform."
