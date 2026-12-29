@@ -132,7 +132,7 @@
   "summary": "Limit how wide Claude's response prose runs in a wide terminal."
  },
  "modelPicker": {
-  "summary": "Choose the models for the `/model` picker, with your own order and labels."
+  "summary": "Control which models appear in the `/model` picker, and set their order and displayed names."
  },
  "modelPricing": {
   "summary": "Show spending using your organisation's contracted rates rather than list prices."

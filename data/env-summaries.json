@@ -141,11 +141,11 @@
  },
  "ANTHROPIC_FOUNDRY_API_KEY": {
   "kind": "string",
-  "summary": "API key for authenticating to Microsoft Foundry."
+  "summary": "Key used to authenticate with Microsoft Foundry."
  },
  "ANTHROPIC_FOUNDRY_AUTH_TOKEN": {
   "kind": "string",
-  "summary": "Microsoft Foundry authentication token, for instance Microsoft Entra access tokens. Sent in the Authorization: Bearer header; it takes precedence over ANTHROPIC_FOUNDRY_API_KEY and the default credential chain for Azure."
+  "summary": "Token passed as Authorization: Bearer for Microsoft Foundry, e.g. a Microsoft Entra access token. Overrides ANTHROPIC_FOUNDRY_API_KEY and the Azure default credential chain."
  },
  "ANTHROPIC_FOUNDRY_BASE_URL": {
   "kind": "url",
@@ -173,7 +173,7 @@
  },
  "ANTHROPIC_MODEL": {
   "kind": "model",
-  "summary": "Model setting to use, as an alias or full name. See the model configuration docs."
+  "summary": "Model setting name to apply."
  },
  "ANTHROPIC_ORGANIZATION_ID": {
   "kind": "string",
@@ -1689,11 +1689,11 @@
  },
  "OTEL_METRICS_INCLUDE_ACCOUNT_UUID": {
   "kind": "bool",
-  "summary": "Set to false to leave the account UUID out of metric and event attributes. Included by default."
+  "summary": "To omit the account UUID from attributes on metrics and events, set this to false. It is included by default; see Monitoring."
  },
  "OTEL_METRICS_INCLUDE_ENTRYPOINT": {
   "kind": "bool",
-  "summary": "Set true to add the session entrypoint to metric and event attributes; excluded by default."
+  "summary": "Set to true to add the session entrypoint to metric and event attributes; excluded by default."
  },
  "OTEL_METRICS_INCLUDE_REPOSITORY": {
   "kind": "bool",
@@ -1705,11 +1705,11 @@
  },
  "OTEL_METRICS_INCLUDE_SESSION_ID": {
   "kind": "bool",
-  "summary": "Set to false to leave the session ID out of metric and event attributes. Included by default."
+  "summary": "To leave the session ID out of attributes on metrics and events, set this to false. It is included by default; see Monitoring."
  },
  "OTEL_METRICS_INCLUDE_VERSION": {
   "kind": "bool",
-  "summary": "Set to true to add the Claude Code version to metric and event attributes. Excluded by default."
+  "summary": "Set to true to add Claude Code version to metric and event attributes; excluded by default."
  },
  "OTEL_RESOURCE_INCLUDE_HOST": {
   "kind": "list",

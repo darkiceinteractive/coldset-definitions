@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-23T20:44:36Z",
+ "generated": "2026-12-29T00:13:06Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -187,12 +187,12 @@
     {
      "kind": "string",
      "name": "ANTHROPIC_FOUNDRY_API_KEY",
-     "summary": "API key for authenticating to Microsoft Foundry."
+     "summary": "Key used to authenticate with Microsoft Foundry."
     },
     {
      "kind": "string",
      "name": "ANTHROPIC_FOUNDRY_AUTH_TOKEN",
-     "summary": "Microsoft Foundry authentication token, for instance Microsoft Entra access tokens. Sent in the Authorization: Bearer header; it takes precedence over ANTHROPIC_FOUNDRY_API_KEY and the default credential chain for Azure."
+     "summary": "Token passed as Authorization: Bearer for Microsoft Foundry, e.g. a Microsoft Entra access token. Overrides ANTHROPIC_FOUNDRY_API_KEY and the Azure default credential chain."
     },
     {
      "kind": "url",
@@ -227,7 +227,7 @@
     {
      "kind": "model",
      "name": "ANTHROPIC_MODEL",
-     "summary": "Model setting to use, as an alias or full name. See the model configuration docs."
+     "summary": "Model setting name to apply."
     },
     {
      "kind": "string",
@@ -2137,12 +2137,12 @@
     {
      "kind": "bool",
      "name": "OTEL_METRICS_INCLUDE_ACCOUNT_UUID",
-     "summary": "Set to false to leave the account UUID out of metric and event attributes. Included by default."
+     "summary": "To omit the account UUID from attributes on metrics and events, set this to false. It is included by default; see Monitoring."
     },
     {
      "kind": "bool",
      "name": "OTEL_METRICS_INCLUDE_ENTRYPOINT",
-     "summary": "Set true to add the session entrypoint to metric and event attributes; excluded by default."
+     "summary": "Set to true to add the session entrypoint to metric and event attributes; excluded by default."
     },
     {
      "kind": "bool",
@@ -2157,12 +2157,12 @@
     {
      "kind": "bool",
      "name": "OTEL_METRICS_INCLUDE_SESSION_ID",
-     "summary": "Set to false to leave the session ID out of metric and event attributes. Included by default."
+     "summary": "To leave the session ID out of attributes on metrics and events, set this to false. It is included by default; see Monitoring."
     },
     {
      "kind": "bool",
      "name": "OTEL_METRICS_INCLUDE_VERSION",
-     "summary": "Set to true to add the Claude Code version to metric and event attributes. Excluded by default."
+     "summary": "Set to true to add Claude Code version to metric and event attributes; excluded by default."
     },
     {
      "kind": "list",
@@ -2928,7 +2928,7 @@
      },
      "modelPicker": {
       "scope": "User or managed",
-      "summary": "Choose the models for the `/model` picker, with your own order and labels.",
+      "summary": "Control which models appear in the `/model` picker, and set their order and displayed names.",
       "topic": "Model and responses"
      },
      "modelPricing": {
