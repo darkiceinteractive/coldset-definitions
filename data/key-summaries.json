@@ -75,7 +75,7 @@
   "summary": "Sets which scope the managed MCP server lists cover for servers you add through the desktop app."
  },
  "desktopSessionCleanupPeriodDays": {
-  "summary": "Sets how many days before transcripts from Claude Desktop and Cowork are cleaned up."
+  "summary": "Older transcripts from the Claude Desktop Code tab are deleted after this many days."
  },
  "dialogExpiry": {
   "summary": "Controls the timeout for Claude Code to receive a reply from a Remote Control or SDK host about a forwarded dialog, after which it cancels."

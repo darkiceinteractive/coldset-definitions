@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-29T00:13:06Z",
+ "generated": "2026-12-29T21:51:04Z",
  "tools": {
   "claude-code": {
    "docs": {
@@ -2641,7 +2641,7 @@
      },
      "desktopSessionCleanupPeriodDays": {
       "scope": "User or managed",
-      "summary": "Sets how many days before transcripts from Claude Desktop and Cowork are cleaned up.",
+      "summary": "Older transcripts from the Claude Desktop Code tab are deleted after this many days.",
       "topic": "Privacy and telemetry"
      },
      "dialogExpiry": {
